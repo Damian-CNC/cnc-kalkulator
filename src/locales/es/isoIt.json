@@ -1,0 +1,33 @@
+{
+  "title": "Tolerancias fundamentales IT (ISO 286-1)",
+  "shortTitle": "Tolerancias IT",
+  "nominal": "Dimensión nominal L (mm)",
+  "itGrade": "Grado de tolerancia (IT)",
+  "deviationMode": "Posición de desviación",
+  "modes": {
+    "sym": {
+      "label": "Simétrica",
+      "hint": "±IT/2 (js)"
+    },
+    "hole": {
+      "label": "Agujero (H)",
+      "hint": "+IT / 0"
+    },
+    "shaft": {
+      "label": "Eje (h)",
+      "hint": "0 / -IT"
+    }
+  },
+  "toleranceWidth": "Amplitud de tolerancia",
+  "deviation": "Desviación de tolerancia",
+  "maxDim": "Dimensión máxima (Lmax)",
+  "minDim": "Dimensión mínima (Lmin)",
+  "shopNotation": "Notación de taller",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "enterPrompt": "Introduce una dimensión nominal para calcular la tolerancia IT.",
+  "outOfRange": "Dimensión fuera del rango de la norma (> 0 – 500 mm).",
+  "tableTitle": "Tabla ISO 286-1 (IT1 – IT18)",
+  "tableRange": "Rango",
+  "note": "Valores según ISO 286-1:2010. IT1–IT5: calibres e instrumentos de medida; IT6–IT11: ajustes y mecanizado CNC; IT12–IT18: desbaste, fundición y forja."
+}

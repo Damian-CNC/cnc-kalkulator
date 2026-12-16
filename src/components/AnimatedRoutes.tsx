@@ -37,6 +37,7 @@ const TrapezoidalThreadPage = page(() => import("@/pages/TrapezoidalThreadPage")
 const NptThreadPage = page(() => import("@/pages/NptThreadCalculator"));
 const TolerancesPage = page(() => import("@/pages/TolerancesPage"));
 const Iso2768Page = page(() => import("@/pages/Iso2768Page"));
+const IsoItPage = page(() => import("@/pages/IsoItPage"));
 const TaperCalculatorPage = page(() => import("@/pages/TaperCalculatorPage"));
 const PolygonShaftPage = page(() => import("@/pages/PolygonShaftPage"));
 const ThreadsSubmenuPage = page(() => import("@/pages/ThreadsSubmenuPage"));
@@ -48,6 +49,7 @@ const ORingGroovesPage = page(() => import("@/pages/ORingGroovesPage"));
 const BoltCirclePage = page(() => import("@/pages/BoltCirclePage"));
 const PcdMeasurePage = page(() => import("@/pages/PcdMeasurePage"));
 const ThreadHelixPage = page(() => import("@/pages/ThreadHelixPage"));
+const TapDepthPage = page(() => import("@/pages/TapDepthPage"));
 const LinearHolesPage = page(() => import("@/pages/LinearHolesPage"));
 const TruePositionPage = page(() => import("@/pages/TruePositionPage"));
 const MillChamferPage = page(() => import("@/pages/MillChamferPage"));
@@ -253,6 +255,8 @@ const AnimatedRoutes = () => {
               <Route path="/tolerancje" element={<TolerancesPage />} />
               <Route path="/tolerancje-iso-2768" element={<Iso2768Page />} />
               <Route path="/iso-2768" element={<Iso2768Page />} />
+              <Route path="/tolerancje-it" element={<IsoItPage />} />
+              <Route path="/iso-it" element={<IsoItPage />} />
               <Route path="/kalkulator-stozkow" element={<TaperCalculatorPage />} />
               <Route path="/przekatne" element={<PolygonShaftPage />} />
               <Route path="/gwinty" element={<ThreadsSubmenuPage />} />
@@ -271,6 +275,8 @@ const AnimatedRoutes = () => {
               <Route path="/kat-linii-srubowej" element={<ThreadHelixPage />} />
               <Route path="/helix-angle" element={<ThreadHelixPage />} />
               <Route path="/plytka-podporowa" element={<ThreadHelixPage />} />
+              <Route path="/glebokosc-gwintownika" element={<TapDepthPage />} />
+              <Route path="/tap-depth" element={<TapDepthPage />} />
               <Route path="/otwory-liniowe" element={<LinearHolesPage />} />
               <Route path="/true-position" element={<TruePositionPage />} />
               <Route path="/faza-frezem" element={<MillChamferPage />} />

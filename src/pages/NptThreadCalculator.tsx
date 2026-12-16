@@ -48,13 +48,22 @@ const NptThreadCalculator = () => {
     if (!selectedSize) return null;
     const t = nptThreads[selectedSize];
     if (!t) return null;
-    const h3 = 0.8 * t.pitch;
-    const minor = t.od - 2 * h3;
+    const pitchExact = 25.4 / t.tpi;
+    const h3 = 0.8 * pitchExact;
+    // Średnica rdzenia w płaszczyźnie E0: K0 = E0 - h3 (wg ASME B1.20.1)
+    const minor = t.pitchDia - h3;
+    // Tolerancja sprawdzianu ±1 obrót = ±0.0625 * P na średnicy podziałowej (stożek 1:16)
+    const pitchTol = 0.0625 * pitchExact;
     return {
       ...t,
+      pitch: round(pitchExact, 4),
       h3: round(h3),
       minor: round(minor),
       pitchDia: round(t.pitchDia),
+      pitchDiaLimits: {
+        max: round(t.pitchDia + pitchTol),
+        min: round(t.pitchDia - pitchTol),
+      },
       od: round(t.od),
     };
   }, [selectedSize]);
@@ -122,7 +131,9 @@ const NptThreadCalculator = () => {
                       />
                       <DiameterCard
                         label={t('npt.pitchDiaFaceExternal')}
-                        limits={{ max: result.pitchDia, min: result.pitchDia }}
+                        limits={result.pitchDiaLimits}
+                        nominal={result.pitchDia}
+                        tolClass="±1 turn"
                         unit="mm"
                         digits={3}
                       />
@@ -161,7 +172,9 @@ const NptThreadCalculator = () => {
                       />
                       <DiameterCard
                         label={t('npt.pitchDiaFaceInternal')}
-                        limits={{ max: result.pitchDia, min: result.pitchDia }}
+                        limits={result.pitchDiaLimits}
+                        nominal={result.pitchDia}
+                        tolClass="±1 turn"
                         unit="mm"
                         digits={3}
                       />

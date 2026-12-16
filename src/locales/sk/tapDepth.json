@@ -1,0 +1,38 @@
+{
+  "title": "Hĺbka závitovania (DIN 2197)",
+  "shortTitle": "Hĺbka závitníka",
+  "tapType": "Typ závitníka a diery",
+  "forms": {
+    "B": {
+      "label": "Priechodná (Forma B)",
+      "hint": "Nábeh 3,5–5×P"
+    },
+    "C": {
+      "label": "Slepá diera (Forma C)",
+      "hint": "Nábeh 2–3×P"
+    },
+    "E": {
+      "label": "Krátky nábeh (Forma E)",
+      "hint": "Nábeh 1,5–2×P"
+    },
+    "custom": {
+      "label": "Vlastný",
+      "hint": "Ľubovoľný počet závitov"
+    }
+  },
+  "customTurns": "Počet závitov nábehu",
+  "quickThread": "Rýchly výber závitu (M)",
+  "pitchLabel": "Stúpanie P (mm)",
+  "requiredDepth": "Požadovaná hĺbka plného závitu t (mm)",
+  "wallThickness": "Hrúbka steny / plného závitu t (mm)",
+  "chipClearance": "Rezerva na triesky pod závitníkom (mm)",
+  "enterPrompt": "Zadajte požadovanú hĺbku závitu t pre výpočet minimálnej hĺbky Z.",
+  "safeDepthResult": "Minimálna bezpečná hĺbka (Z)",
+  "rangeMinSafe": "Rozsah normy: {{min}} až {{max}} {{unit}}",
+  "chamferLength": "Dĺžka nábehu závitníka",
+  "minDrillDepth": "Min. hĺbka vŕtania",
+  "drillNote": "Valcová časť diery (bez špičky vrtáka)",
+  "copy": "Kopírovať",
+  "copied": "Skopírované",
+  "standardNote": "Dĺžky nábehu podľa normy DIN 2197 (zhodné pre Ceratizit UNI, Garant, Walter, Sandvik, Gühring, Fanar atď.). Pre plný profil v hĺbke t musí závitník zájsť o dĺžku nábehu hlbšie."
+}

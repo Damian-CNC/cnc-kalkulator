@@ -1,0 +1,33 @@
+{
+  "title": "Tolerancje normalne IT (ISO 286-1)",
+  "shortTitle": "Tolerancje IT",
+  "nominal": "Wymiar nominalny L (mm)",
+  "itGrade": "Klasa dokładności (IT)",
+  "deviationMode": "Położenie odchyłki",
+  "modes": {
+    "sym": {
+      "label": "Symetryczna",
+      "hint": "±IT/2 (js)"
+    },
+    "hole": {
+      "label": "Otwór (H)",
+      "hint": "+IT / 0"
+    },
+    "shaft": {
+      "label": "Wałek (h)",
+      "hint": "0 / -IT"
+    }
+  },
+  "toleranceWidth": "Pole tolerancji",
+  "deviation": "Odchyłka tolerancji",
+  "maxDim": "Wymiar maksymalny (Lmax)",
+  "minDim": "Wymiar minimalny (Lmin)",
+  "shopNotation": "Zapis warsztatowy",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "enterPrompt": "Wpisz wymiar nominalny, aby obliczyć tolerancję IT.",
+  "outOfRange": "Wymiar poza zakresem normy (> 0 – 500 mm).",
+  "tableTitle": "Tabela ISO 286-1 (IT1 – IT18)",
+  "tableRange": "Zakres",
+  "note": "Wartości wg ISO 286-1:2010. IT1–IT5: sprawdziany i przyrządy pomiarowe; IT6–IT11: pasowania i obróbka CNC; IT12–IT18: obróbka zgrubna, odlewy, kucie."
+}

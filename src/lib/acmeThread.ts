@@ -123,8 +123,8 @@ export const calcAcme = (
   const boltMajor = mk(D, tLM);
   const boltPitch = mk(r4e(D2) - es, td2);
   const boltMinor = mk(D1 - c, (stub ? 1 : 1.5) * td2);
-  // nakrętka
-  const nutMajorLim: Lim = { min: r4(D + c), max: r4(D + c + tLM), tol: r4(tLM) };
+  // nakrętka (wg ASME B1.5 tolerancja średnicy zewn. D nakrętki = c)
+  const nutMajorLim: Lim = { min: r4(D + c), max: r4(D + c + c), tol: r4(c) };
   const nutPitch: Lim = { min: r4e(D2), max: r4(r4e(D2) + td2), tol: r4(td2) };
   const nutMinor: Lim = { min: r4(D1), max: r4(D1 + tLM), tol: r4(tLM) };
 

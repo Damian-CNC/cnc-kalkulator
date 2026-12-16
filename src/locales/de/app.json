@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aktualisieren",
     "changelog": "Änderungsverlauf",
-    "version": "v1.2.1",
+    "version": "v1.4.0",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Einstellungen",
     "feedback": "Fehler / Vorschlag melden",
@@ -37,6 +37,18 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v140": [
+      "Neuer Tab Gewindetiefe (DIN 2197): Berechnung der minimalen sicheren Zustelltiefe Z und Bohrtiefe für Durchgangsloch- (Form B), Sackloch- (Form C), Kurzanschnitt- (Form E) und benutzerdefinierte Gewindebohrer"
+    ],
+    "v132": [
+      "DIN 509 Freistiche: uneinheitliche Rastergrafiken durch einheitliche, gestochen scharfe SVG-Zeichnungen für die Formen E, F, G und H ersetzt"
+    ],
+    "v131": [
+      "Gewindetoleranz-Audit & Korrekturen: Klasse A/B für BSP (ISO 228-1), BS-84-Klassen für BSW/BSF, DIN-40430-Toleranzen für Pg, Lehrentoleranzen für NPT & BSPT sowie Korrekturen bei M1.4×0.3, M33×3.5, Acme, UN, Rd und HeliCoil"
+    ],
+    "v130": [
+      "Neuer Tab IT-Toleranzen (ISO 286-1: IT1–IT18) mit symmetrischen (±IT/2), Bohrungs- (+IT/0) und Wellenabmaßen (0/-IT) sowie interaktiver Normtabelle"
+    ],
     "v121": [
       "Optimierung der Statistikseite (/stats): Bereinigung der Rechner-Rangliste um fremde Pfade und Anpassung der oberen Abstände an die iPhone Dynamic Island"
     ],

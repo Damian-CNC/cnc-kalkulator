@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Actualizar",
     "changelog": "Historial de cambios",
-    "version": "v1.2.1",
+    "version": "v1.4.0",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Ajustes",
     "feedback": "Notificar error / Sugerencia",
@@ -37,6 +37,18 @@
       "update": "Actualización",
       "fix": "Corrección"
     },
+    "v140": [
+      "Nueva pestaña Profundidad macho (DIN 2197): cálculo de profundidad mínima segura Z y taladrado previo para machos pasantes (Forma B), ciegos (Forma C), entrada corta (Forma E) y personalizados"
+    ],
+    "v132": [
+      "Entalladuras DIN 509: sustituidas las imágenes inconsistentes por dibujos técnicos vectoriales SVG uniformes para las formas E, F, G y H"
+    ],
+    "v131": [
+      "Auditoría y corrección de tolerancias de roscas: clases A/B en BSP (ISO 228-1), clases BS 84 en BSW/BSF, tolerancias DIN 40430 en Pg, tolerancias de calibre en NPT y BSPT, y correcciones en M1.4×0.3, M33×3.5, Acme, UN, Rd y HeliCoil"
+    ],
+    "v130": [
+      "Nueva pestaña Tolerancias IT (ISO 286-1: IT1–IT18) con modos simétrico (±IT/2), agujero (+IT/0) y eje (0/-IT), además de tabla normativa interactiva"
+    ],
     "v121": [
       "Optimización de la página de estadísticas (/stats): filtrado de rutas externas en el ranking de calculadoras y ajuste del margen superior para Dynamic Island en iPhone"
     ],

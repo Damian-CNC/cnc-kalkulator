@@ -1,0 +1,38 @@
+{
+  "title": "Profundidad de roscado (DIN 2197)",
+  "shortTitle": "Profundidad macho",
+  "tapType": "Tipo de macho y agujero",
+  "forms": {
+    "B": {
+      "label": "Agujero pasante (Forma B)",
+      "hint": "Entrada 3,5–5×P"
+    },
+    "C": {
+      "label": "Agujero ciego (Forma C)",
+      "hint": "Entrada 2–3×P"
+    },
+    "E": {
+      "label": "Entrada corta (Forma E)",
+      "hint": "Entrada 1,5–2×P"
+    },
+    "custom": {
+      "label": "Personalizado",
+      "hint": "Hilos a medida"
+    }
+  },
+  "customTurns": "Número de hilos de entrada",
+  "quickThread": "Selección rápida de rosca (M)",
+  "pitchLabel": "Paso P (mm)",
+  "requiredDepth": "Profundidad útil requerida t (mm)",
+  "wallThickness": "Espesor de pared / rosca t (mm)",
+  "chipClearance": "Holgura para viruta (mm)",
+  "enterPrompt": "Introduce la profundidad útil t para calcular la cota mínima Z del macho.",
+  "safeDepthResult": "Profundidad mínima segura (Z)",
+  "rangeMinSafe": "Rango norma: de {{min}} a {{max}} {{unit}}",
+  "chamferLength": "Longitud de entrada del macho",
+  "minDrillDepth": "Profundidad mín. de taladrado",
+  "drillNote": "Parte cilíndrica (sin la punta de la broca)",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "standardNote": "Longitudes de entrada según DIN 2197 (estándar en Ceratizit UNI, Garant, Walter, Sandvik, Gühring, etc.). Para lograr perfil completo a profundidad t, el macho debe avanzar la longitud de entrada."
+}

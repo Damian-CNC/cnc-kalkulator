@@ -26,16 +26,71 @@ interface WhitworthThreadCalculatorProps {
   storageKey?: string;
 }
 
+const MM = 25.4;
+const r3 = (v: number) => Math.round(v * 1000 + 1e-7) / 1000;
+
+type Bs84ExtClass = 'Close' | 'Medium' | 'Free';
+type Bs84IntClass = 'Medium' | 'Normal';
+
+function calcBs84Limits(thread: ThreadData, extCls: Bs84ExtClass, intCls: Bs84IntClass) {
+  const dIn = thread.external.d.nom / MM;
+  const pIn = 1 / thread.tpi;
+  const tMedIn = 0.002 * Math.cbrt(dIn) + 0.003 * Math.sqrt(dIn) + 0.005 * Math.sqrt(pIn);
+
+  // Odchyłka podstawowa (allowance) dla Medium/Free przy D <= 3/4" (dla < 1/4" wg 1/4")
+  const tMedAllowanceRef = dIn < 0.25
+    ? 0.002 * Math.cbrt(0.25) + 0.003 * Math.sqrt(0.25) + 0.005 * Math.sqrt(1 / 20)
+    : tMedIn;
+  const allowanceIn = extCls !== 'Close' && dIn <= 0.75 ? 0.3 * tMedAllowanceRef : 0;
+
+  const extFactor = extCls === 'Close' ? 2 / 3 : extCls === 'Free' ? 1.5 : 1;
+  const tD2In = extFactor * tMedIn;
+  const tDIn = tD2In + 0.01 * Math.sqrt(pIn);
+  const tD1In = tD2In + (extCls === 'Close' ? 0.013 : 0.02) * Math.sqrt(pIn);
+
+  const esMm = allowanceIn * MM;
+  const dMax = r3(thread.external.d.nom - esMm);
+  const d2Max = r3(thread.external.d2.nom - esMm);
+  const d1Max = r3(thread.external.d1.nom - esMm);
+
+  const intFactor = intCls === 'Normal' ? 1.5 : 1;
+  const tNutD2Mm = intFactor * tMedIn * MM;
+  const tNutD1In = thread.tpi >= 26
+    ? 0.2 * pIn + 0.004
+    : thread.tpi >= 22
+      ? 0.2 * pIn + 0.008
+      : 0.2 * pIn + 0.007;
+
+  return {
+    ext: {
+      d: { max: dMax, min: r3(dMax - tDIn * MM) },
+      d2: { max: d2Max, min: r3(d2Max - tD2In * MM) },
+      d1: { max: d1Max, min: r3(d1Max - tD1In * MM) },
+    },
+    int: {
+      D2: { min: thread.internal.D2.nom, max: r3(thread.internal.D2.nom + tNutD2Mm) },
+      D1: { min: thread.internal.D1.nom, max: r3(thread.internal.D1.nom + tNutD1In * MM) },
+    },
+  };
+}
+
 const WhitworthThreadCalculator = ({ threads, sizes, standardLabel, emptyMessage, storageKey = 'whitworth' }: WhitworthThreadCalculatorProps) => {
   const L = useLength('mm');
   const { t } = useTranslation('threadsCalc');
   const [selectedSize, setSelectedSize] = usePersistedState<string>(`${storageKey}-size`, '');
   const [threadTab, setThreadTab] = useQueryState('tab', 'external', ['external', 'internal'] as const, `${storageKey}-tab`);
+  const [extClass, setExtClass] = useQueryState<Bs84ExtClass>('extClass', 'Medium', ['Close', 'Medium', 'Free'] as const, `${storageKey}-ext-cls`);
+  const [intClass, setIntClass] = useQueryState<Bs84IntClass>('intClass', 'Medium', ['Medium', 'Normal'] as const, `${storageKey}-int-cls`);
 
   const thread = useMemo(() => {
     if (!selectedSize) return null;
     return threads[selectedSize] ?? null;
   }, [selectedSize, threads]);
+
+  const bs84 = useMemo(
+    () => (thread ? calcBs84Limits(thread, extClass, intClass) : null),
+    [thread, extClass, intClass],
+  );
 
   return (
     <div className="space-y-5">
@@ -76,6 +131,42 @@ const WhitworthThreadCalculator = ({ threads, sizes, standardLabel, emptyMessage
                   </TabsTrigger>
                 </TabsList>
 
+                {threadTab === 'external' ? (
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(['Close', 'Medium', 'Free'] as const).map((cls) => (
+                      <button
+                        key={cls}
+                        type="button"
+                        onClick={() => setExtClass(cls)}
+                        className={`py-2 rounded-lg border text-xs font-semibold transition-colors ${
+                          extClass === cls
+                            ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                            : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        {cls}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(['Medium', 'Normal'] as const).map((cls) => (
+                      <button
+                        key={cls}
+                        type="button"
+                        onClick={() => setIntClass(cls)}
+                        className={`py-2 rounded-lg border text-xs font-semibold transition-colors ${
+                          intClass === cls
+                            ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                            : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        {cls}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 <p className="text-zinc-500 text-[11px] text-center pt-1 border-t border-zinc-800/60">
                   {standardLabel}
                 </p>
@@ -91,23 +182,26 @@ const WhitworthThreadCalculator = ({ threads, sizes, standardLabel, emptyMessage
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <DiameterCard
                       label={t('whitworth.extDiameter')}
-                      limits={{ max: thread.external.d.max, min: thread.external.d.min }}
+                      limits={bs84?.ext.d ?? null}
                       unit="mm"
                       nominal={thread.external.d.nom}
+                      tolClass={extClass}
                       digits={3}
                     />
                     <DiameterCard
                       label={t('whitworth.extPitchDiameter')}
-                      limits={{ max: thread.external.d2.max, min: thread.external.d2.min }}
+                      limits={bs84?.ext.d2 ?? null}
                       unit="mm"
                       nominal={thread.external.d2.nom}
+                      tolClass={extClass}
                       digits={3}
                     />
                     <DiameterCard
                       label={t('whitworth.extCoreDiameter')}
-                      limits={{ max: thread.external.d1.max, min: thread.external.d1.min }}
+                      limits={bs84?.ext.d1 ?? null}
                       unit="mm"
                       nominal={thread.external.d1.nom}
+                      tolClass={extClass}
                       digits={3}
                     />
                     <PitchCard
@@ -133,23 +227,25 @@ const WhitworthThreadCalculator = ({ threads, sizes, standardLabel, emptyMessage
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <DiameterCard
                       label={t('whitworth.intDiameter')}
-                      limits={{ max: thread.internal.D.max, min: thread.internal.D.min }}
+                      limits={null}
                       unit="mm"
                       nominal={thread.internal.D.nom}
                       digits={3}
                     />
                     <DiameterCard
                       label={t('whitworth.intPitchDiameter')}
-                      limits={{ max: thread.internal.D2.max, min: thread.internal.D2.min }}
+                      limits={bs84?.int.D2 ?? null}
                       unit="mm"
                       nominal={thread.internal.D2.nom}
+                      tolClass={intClass}
                       digits={3}
                     />
                     <DiameterCard
                       label={t('whitworth.intCoreDiameter')}
-                      limits={{ max: thread.internal.D1.max, min: thread.internal.D1.min }}
+                      limits={bs84?.int.D1 ?? null}
                       unit="mm"
                       nominal={thread.internal.D1.nom}
+                      tolClass={intClass}
                       digits={3}
                     />
                     <PitchCard

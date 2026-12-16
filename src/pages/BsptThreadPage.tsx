@@ -128,7 +128,7 @@ const BsptThreadPage = () => {
                 label={t('bspt.gaugeLength')}
                 value={r.a}
                 unit="mm"
-                note={t('bspt.gaugeLengthNote')}
+                note={`R: ±${r.gaugeTolTurns}P (±${r.gaugeTolMm} mm) · Rc/Rp: ±1.25P (±${r.gaugeTolInternalMm} mm)`}
                 digits={3}
               />
               <AuxCard

@@ -1,0 +1,33 @@
+{
+  "title": "IT基本公差 (ISO 286-1)",
+  "shortTitle": "IT公差",
+  "nominal": "基準寸法 L (mm)",
+  "itGrade": "公差等級 (IT)",
+  "deviationMode": "公差域の位置",
+  "modes": {
+    "sym": {
+      "label": "対称",
+      "hint": "±IT/2 (js)"
+    },
+    "hole": {
+      "label": "穴 (H)",
+      "hint": "+IT / 0"
+    },
+    "shaft": {
+      "label": "軸 (h)",
+      "hint": "0 / -IT"
+    }
+  },
+  "toleranceWidth": "公差幅",
+  "deviation": "寸法許容差",
+  "maxDim": "最大許容寸法 (Lmax)",
+  "minDim": "最小許容寸法 (Lmin)",
+  "shopNotation": "現場表記",
+  "copy": "コピー",
+  "copied": "コピー済み",
+  "enterPrompt": "IT公差を計算するには基準寸法を入力してください。",
+  "outOfRange": "規格範囲外の寸法です (> 0 – 500 mm)。",
+  "tableTitle": "ISO 286-1 公差表 (IT1 – IT18)",
+  "tableRange": "区分",
+  "note": "ISO 286-1:2010 に基づく値。IT1–IT5: ゲージ・測定器、IT6–IT11: はめあい・CNC切削加工、IT12–IT18: 荒加工・鋳造・鍛造。"
+}

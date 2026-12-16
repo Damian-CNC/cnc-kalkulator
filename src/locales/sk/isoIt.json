@@ -1,0 +1,33 @@
+{
+  "title": "Základné tolerancie IT (ISO 286-1)",
+  "shortTitle": "Tolerancie IT",
+  "nominal": "Menovitý rozmer L (mm)",
+  "itGrade": "Stupeň presnosti (IT)",
+  "deviationMode": "Poloha odchýlky",
+  "modes": {
+    "sym": {
+      "label": "Symetrická",
+      "hint": "±IT/2 (js)"
+    },
+    "hole": {
+      "label": "Diera (H)",
+      "hint": "+IT / 0"
+    },
+    "shaft": {
+      "label": "Hriadeľ (h)",
+      "hint": "0 / -IT"
+    }
+  },
+  "toleranceWidth": "Šírka tolerancie",
+  "deviation": "Medzná odchýlka",
+  "maxDim": "Horný medzný rozmer (Lmax)",
+  "minDim": "Dolný medzný rozmer (Lmin)",
+  "shopNotation": "Dielenský zápis",
+  "copy": "Kopírovať",
+  "copied": "Skopírované",
+  "enterPrompt": "Zadajte menovitý rozmer pre výpočet tolerancie IT.",
+  "outOfRange": "Rozmer mimo rozsahu normy (> 0 – 500 mm).",
+  "tableTitle": "Tabuľka ISO 286-1 (IT1 – IT18)",
+  "tableRange": "Rozsah",
+  "note": "Hodnoty podľa ISO 286-1:2010. IT1–IT5: kalibre a meradlá; IT6–IT11: uloženia a CNC obrábanie; IT12–IT18: hrubovanie, odliatky, výkovky."
+}

@@ -99,7 +99,8 @@ export type Range = { max: number; min: number; tol: number };
 /** Reguła zaokrąglania jak w tabelach ASME: max do 4 miejsc, min = max − tolerancja, znów do 4. */
 const range = (max: number, tol: number): Range => {
   const m = r4(max);
-  return { max: m, min: r4(m - tol), tol: r4(tol) };
+  const t = r4(tol);
+  return { max: m, min: r4(m - t), tol: t };
 };
 
 export type UnResult = {
@@ -155,7 +156,7 @@ export const calcUn = (
   // --- nakrętka ---
   const tPitchInt = t2a * { '1B': 1.95, '2B': 1.3, '3B': 0.975 }[intCls];
   const small = SMALL_MINOR[`${size.id}-${n}`];
-  let minorMin = r3(minorBasic);
+  let minorMin = intCls === '3B' ? r4(minorBasic) : r3(minorBasic);
   let minorMax: number | null = null;
   let minorTol: number | null = null;
   if (small) {
@@ -189,7 +190,7 @@ export const calcUn = (
     },
     int: {
       cls: intCls,
-      pitch: { min: r4(pdBasic), max: r4(r4(pdBasic) + tPitchInt), tol: r4(tPitchInt) },
+      pitch: { min: r4(pdBasic), max: r4(r4(pdBasic) + r4(tPitchInt)), tol: r4(tPitchInt) },
       minor: {
         min: minorMin,
         max: minorMax,

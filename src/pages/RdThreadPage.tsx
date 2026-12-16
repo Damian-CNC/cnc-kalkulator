@@ -85,19 +85,19 @@ const RdThreadPage = () => {
                   <TabsContent value="external" className="mt-0">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <DiameterCard
-                        label={`${t('rd.major')} (6h)`}
+                        label={t('rd.major')}
                         limits={res.bolt.major}
                         unit="mm"
                         tolClass="6h"
                       />
                       <DiameterCard
-                        label={`${t('rd.pitch')} (7h)`}
+                        label={t('rd.pitch')}
                         limits={res.bolt.pitch}
                         unit="mm"
                         tolClass="7h"
                       />
                       <DiameterCard
-                        label={`${t('rd.minor')} (7h)`}
+                        label={t('rd.minor')}
                         limits={res.bolt.minor}
                         unit="mm"
                         tolClass="7h"
@@ -131,11 +131,13 @@ const RdThreadPage = () => {
                         label={t('rd.pitchNut')}
                         limits={res.nut.pitch}
                         unit="mm"
+                        tolClass="7H"
                       />
                       <DiameterCard
                         label={t('rd.minorNut')}
                         limits={res.nut.minor}
                         unit="mm"
+                        tolClass="7H"
                       />
                       <PitchCard
                         label={`${t('rd.pitch')} (P)`}

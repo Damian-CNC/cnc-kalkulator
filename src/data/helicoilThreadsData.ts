@@ -480,17 +480,19 @@ export function calculateCustomHelicoil(d: number, P: number): HelicoilThreadEnt
   const round3 = (val: number) => Math.round(val * 1000) / 1000;
   const round2 = (val: number) => Math.round(val * 100) / 100;
 
-  // Wymiary profilu gwintu gniazda EG M
-  const D_nom = round3(d + 1.3 * P);
-  const D2_nom = round3(D_nom - 0.649519 * P);
-  const D1_min = round3(D_nom - 1.082532 * P);
+  // Wymiary profilu gwintu gniazda EG M wg DIN 8140-2 (H * 1.5 = 3*sqrt(3)/4 * P ≈ 1.299038 * P)
+  const D_nom = round3(d + 1.2990381 * P);
+  const D2_nom = round3(d + 0.649519 * P);
+  const D1_min = round3(d + 0.216506 * P);
 
   // Tolerancja 6H mod wg DIN 8140-2
   let TD1 = 0.200;
   let TD2 = 0.150;
   if (P <= 0.45) { TD1 = 0.088; TD2 = 0.075; }
   else if (P <= 0.5) { TD1 = 0.112; TD2 = 0.090; }
+  else if (P <= 0.6) { TD1 = 0.125; TD2 = 0.100; }
   else if (P <= 0.7) { TD1 = 0.140; TD2 = 0.106; }
+  else if (P <= 0.75) { TD1 = 0.150; TD2 = 0.112; }
   else if (P <= 0.8) { TD1 = 0.160; TD2 = 0.118; }
   else if (P <= 1.0) { TD1 = 0.190; TD2 = 0.132; }
   else if (P <= 1.25) { TD1 = 0.212; TD2 = 0.150; }

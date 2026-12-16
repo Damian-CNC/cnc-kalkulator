@@ -14,6 +14,7 @@ const BspThreadCalculator = () => {
   const L = useLength('mm');
   const [selectedSize, setSelectedSize] = usePersistedState<string>('bsp-size', '');
   const [threadTab, setThreadTab] = useQueryState('tab', 'external', ['external', 'internal'] as const, 'bsp-tab');
+  const [extClass, setExtClass] = useQueryState('class', 'A', ['A', 'B'] as const, 'bsp-class');
 
   const thread = useMemo(() => {
     if (!selectedSize) return null;
@@ -60,6 +61,25 @@ const BspThreadCalculator = () => {
                     🔧 {t('threads.internalTab')}
                   </TabsTrigger>
                 </TabsList>
+
+                {threadTab === 'external' && (
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(['A', 'B'] as const).map((cls) => (
+                      <button
+                        key={cls}
+                        type="button"
+                        onClick={() => setExtClass(cls)}
+                        className={`py-2 rounded-lg border text-xs font-semibold transition-colors ${
+                          extClass === cls
+                            ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                            : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        ISO 228-1 {cls}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </>
             )}
           </div>
@@ -75,23 +95,28 @@ const BspThreadCalculator = () => {
                       limits={{ max: thread.external.d.max, min: thread.external.d.min }}
                       unit="mm"
                       nominal={thread.external.d.nom}
-                      tolClass="A"
+                      tolClass={extClass}
                       digits={3}
                     />
                     <DiameterCard
                       label={t('threads.pitchDiameterD2')}
-                      limits={{ max: thread.external.d2.max, min: thread.external.d2.min }}
+                      limits={{
+                        max: thread.external.d2.max,
+                        min:
+                          extClass === 'B'
+                            ? Number((thread.external.d2.max - 2 * (thread.external.d2.max - thread.external.d2.min)).toFixed(3))
+                            : thread.external.d2.min,
+                      }}
                       unit="mm"
                       nominal={thread.external.d2.nom}
-                      tolClass="A"
+                      tolClass={extClass}
                       digits={3}
                     />
                     <DiameterCard
                       label={t('threads.minorDiameterD1')}
-                      limits={{ max: thread.external.d1.max, min: thread.external.d1.min }}
+                      limits={null}
                       unit="mm"
                       nominal={thread.external.d1.nom}
-                      tolClass="A"
                       digits={3}
                     />
                     <PitchCard
@@ -115,10 +140,9 @@ const BspThreadCalculator = () => {
                   <div className="space-y-3 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3">
                     <DiameterCard
                       label={t('threads.majorDiameterInternal')}
-                      limits={{ max: thread.internal.D.max, min: thread.internal.D.min }}
+                      limits={null}
                       unit="mm"
                       nominal={thread.internal.D.nom}
-                      tolClass="A"
                       digits={3}
                     />
                     <DiameterCard
@@ -126,7 +150,6 @@ const BspThreadCalculator = () => {
                       limits={{ max: thread.internal.D2.max, min: thread.internal.D2.min }}
                       unit="mm"
                       nominal={thread.internal.D2.nom}
-                      tolClass="A"
                       digits={3}
                     />
                     <DiameterCard
@@ -134,7 +157,6 @@ const BspThreadCalculator = () => {
                       limits={{ max: thread.internal.D1.max, min: thread.internal.D1.min }}
                       unit="mm"
                       nominal={thread.internal.D1.nom}
-                      tolClass="A"
                       digits={3}
                     />
                     <PitchCard

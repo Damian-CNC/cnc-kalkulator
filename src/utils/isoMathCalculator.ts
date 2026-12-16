@@ -4,7 +4,7 @@
 // ─── IT Grade Values (μm) per range ───
 // Rows: range index (0=0-3, 1=3-6, ... 12=400-500)
 // Cols: IT1..IT18
-const IT_TABLE: number[][] = [
+export const IT_TABLE: number[][] = [
   // 0-3
   [0.8, 1.2, 2, 3, 4, 6, 10, 14, 25, 40, 60, 100, 140, 250, 400, 600, 1000, 1400],
   // 3-6
@@ -34,8 +34,8 @@ const IT_TABLE: number[][] = [
 ];
 
 // ─── Dimension Ranges ───
-interface DimRange { above: number; upTo: number; }
-const RANGES: DimRange[] = [
+export interface DimRange { above: number; upTo: number; }
+export const RANGES: DimRange[] = [
   { above: 0, upTo: 3 },
   { above: 3, upTo: 6 },
   { above: 6, upTo: 10 },
@@ -117,7 +117,7 @@ export const HOLE_LETTERS = [
 export const IT_GRADES = Array.from({ length: 18 }, (_, i) => i + 1);
 
 // ─── Lookup Functions ───
-function findRangeIndex(nominal: number): number {
+export function findRangeIndex(nominal: number): number {
   for (let i = 0; i < RANGES.length; i++) {
     if (nominal > RANGES[i].above && nominal <= RANGES[i].upTo) return i;
   }

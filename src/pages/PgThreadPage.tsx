@@ -62,9 +62,9 @@ const PgThreadPage = () => {
             <div className="min-w-0">
               <TabsContent value="external" className="mt-0">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <DiameterCard label={t('pg.major')} limits={{ max: r.d, min: r.d }} unit="mm" digits={2} />
-                  <DiameterCard label={t('pg.pitch')} limits={{ max: r.d2, min: r.d2 }} unit="mm" digits={2} />
-                  <DiameterCard label={t('pg.minor')} limits={{ max: r.d1, min: r.d1 }} unit="mm" digits={2} />
+                  <DiameterCard label={t('pg.major')} limits={r.bolt.major} unit="mm" digits={2} tolClass="DIN 40430" />
+                  <DiameterCard label={t('pg.pitch')} limits={r.bolt.pitch} unit="mm" digits={2} tolClass="DIN 40430" />
+                  <DiameterCard label={t('pg.minor')} limits={r.bolt.minor} unit="mm" digits={2} tolClass="DIN 40430" />
                   <PitchCard label="Skok gwintu (P)" pitch={r.P} unit="mm" tpi={r.tpi} digits={4} />
                   <DepthCard
                     label={t('pg.depthBolt')}
@@ -79,9 +79,9 @@ const PgThreadPage = () => {
 
               <TabsContent value="internal" className="mt-0">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <DiameterCard label={t('pg.majorNut')} limits={{ max: r.d, min: r.d }} unit="mm" digits={2} />
-                  <DiameterCard label={t('pg.pitchNut')} limits={{ max: r.d2, min: r.d2 }} unit="mm" digits={2} />
-                  <DiameterCard label={t('pg.minorNut')} limits={{ max: r.d1, min: r.d1 }} unit="mm" digits={2} />
+                  <DiameterCard label={t('pg.majorNut')} limits={r.nut.major} unit="mm" digits={2} tolClass="DIN 40430" />
+                  <DiameterCard label={t('pg.pitchNut')} limits={r.nut.pitch} unit="mm" digits={2} tolClass="DIN 40430" />
+                  <DiameterCard label={t('pg.minorNut')} limits={r.nut.minor} unit="mm" digits={2} tolClass="DIN 40430" />
                   <PitchCard label="Skok gwintu (P)" pitch={r.P} unit="mm" tpi={r.tpi} digits={4} />
                   <DepthCard
                     label={t('pg.depthNut')}

@@ -45,9 +45,14 @@ export type BsptResult = {
   small: { d: number; d2: number; d1: number }; // na małym końcu
   end: { d: number; d2: number; d1: number; x: number }; // na końcu gwintu użytecznego
   a: number;
+  gaugeTolTurns: number;
+  gaugeTolMm: number;
+  gaugeTolInternalMm: number;
   L: number;
   halfAngle: number; // °
 };
+
+const LARGE_BSPT_IDS = new Set(['2 1/2', '3', '4', '5', '6']);
 
 export const calcBspt = (s: BsptSize): BsptResult => {
   const P = 25.4 / s.tpi;
@@ -59,6 +64,8 @@ export const calcBspt = (s: BsptSize): BsptResult => {
   });
   const dSmall = s.d - s.a * TAPER;
   const dEnd = s.d + (s.L - s.a) * TAPER;
+  // ISO 7-1 / EN 10226-1: R (zewn.) ±1 obr. (1/16"-2") lub ±1.5 obr. (2 1/2"-6"); Rc/Rp (wewn.) ±1.25 obr.
+  const gaugeTolTurns = LARGE_BSPT_IDS.has(s.id) ? 1.5 : 1;
   return {
     designation: `R ${s.id}`,
     P: r3(P),
@@ -69,6 +76,9 @@ export const calcBspt = (s: BsptSize): BsptResult => {
     small: at(dSmall),
     end: { ...at(dEnd), x: s.L },
     a: s.a,
+    gaugeTolTurns,
+    gaugeTolMm: r3(gaugeTolTurns * P),
+    gaugeTolInternalMm: r3(1.25 * P),
     L: s.L,
     halfAngle: (Math.atan(TAPER / 2) * 180) / Math.PI,
   };

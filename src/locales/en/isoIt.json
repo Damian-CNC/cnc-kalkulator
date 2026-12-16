@@ -1,0 +1,33 @@
+{
+  "title": "Standard IT Tolerances (ISO 286-1)",
+  "shortTitle": "IT Tolerances",
+  "nominal": "Nominal dimension L (mm)",
+  "itGrade": "Tolerance grade (IT)",
+  "deviationMode": "Deviation position",
+  "modes": {
+    "sym": {
+      "label": "Symmetric",
+      "hint": "±IT/2 (js)"
+    },
+    "hole": {
+      "label": "Hole (H)",
+      "hint": "+IT / 0"
+    },
+    "shaft": {
+      "label": "Shaft (h)",
+      "hint": "0 / -IT"
+    }
+  },
+  "toleranceWidth": "Tolerance width",
+  "deviation": "Tolerance deviation",
+  "maxDim": "Maximum dimension (Lmax)",
+  "minDim": "Minimum dimension (Lmin)",
+  "shopNotation": "Shop notation",
+  "copy": "Copy",
+  "copied": "Copied",
+  "enterPrompt": "Enter a nominal dimension to calculate the IT tolerance.",
+  "outOfRange": "Dimension out of standard range (> 0 – 500 mm).",
+  "tableTitle": "ISO 286-1 Table (IT1 – IT18)",
+  "tableRange": "Range",
+  "note": "Values per ISO 286-1:2010. IT1–IT5: gauges & measuring tools; IT6–IT11: fits & CNC machining; IT12–IT18: roughing, castings, forging."
+}

@@ -200,7 +200,7 @@ const AcmeThreadPage = () => {
                           limits={res.bolt.major}
                           unit="in"
                           digits={4}
-                          tolClass={s.cls}
+                          tolClass={res.form === 'stub' ? '2G' : s.cls}
                         />
                       )}
                       <DiameterCard
@@ -208,14 +208,14 @@ const AcmeThreadPage = () => {
                         limits={res.bolt.pitch}
                         unit="in"
                         digits={4}
-                        tolClass={s.cls}
+                        tolClass={res.form === 'stub' ? '2G' : s.cls}
                       />
                       <DiameterCard
                         label={t('acme.minor')}
                         limits={res.bolt.minor}
                         unit="in"
                         digits={4}
-                        tolClass={s.cls}
+                        tolClass={res.form === 'stub' ? '2G' : s.cls}
                       />
                       <PitchCard
                         label="Skok / Posuw"
@@ -261,7 +261,7 @@ const AcmeThreadPage = () => {
                           limits={res.nut.major}
                           unit="in"
                           digits={4}
-                          tolClass={s.cls}
+                          tolClass={res.form === 'stub' ? '2G' : s.cls}
                         />
                       )}
                       <DiameterCard
@@ -269,14 +269,14 @@ const AcmeThreadPage = () => {
                         limits={res.nut.pitch}
                         unit="in"
                         digits={4}
-                        tolClass={s.cls}
+                        tolClass={res.form === 'stub' ? '2G' : s.cls}
                       />
                       <DiameterCard
                         label={t('acme.minorNut')}
                         limits={res.nut.minor}
                         unit="in"
                         digits={4}
-                        tolClass={s.cls}
+                        tolClass={res.form === 'stub' ? '2G' : s.cls}
                       />
                       <PitchCard
                         label="Skok / Posuw"

@@ -1,0 +1,38 @@
+{
+  "title": "Gewindetiefe & Anschnitt (DIN 2197)",
+  "shortTitle": "Gewindetiefe",
+  "tapType": "Gewindebohrer- & Lochtyp",
+  "forms": {
+    "B": {
+      "label": "Durchgangsloch (Form B)",
+      "hint": "Anschnitt 3,5–5×P"
+    },
+    "C": {
+      "label": "Sackloch (Form C)",
+      "hint": "Anschnitt 2–3×P"
+    },
+    "E": {
+      "label": "Kurzanschnitt (Form E)",
+      "hint": "Anschnitt 1,5–2×P"
+    },
+    "custom": {
+      "label": "Benutzerdefiniert",
+      "hint": "Beliebige Gangzahl"
+    }
+  },
+  "customTurns": "Anzahl Anschnittgänge",
+  "quickThread": "Schnellauswahl Gewinde (M)",
+  "pitchLabel": "Steigung P (mm)",
+  "requiredDepth": "Erforderliche Nutzgewindetiefe t (mm)",
+  "wallThickness": "Wandstärke / Gewindelänge t (mm)",
+  "chipClearance": "Spanraum unter Gewindebohrer (mm)",
+  "enterPrompt": "Nutzgewindetiefe t eingeben, um die minimale Zustelltiefe Z zu berechnen.",
+  "safeDepthResult": "Minimale sichere Tiefe (Z)",
+  "rangeMinSafe": "Normbereich: {{min}} bis {{max}} {{unit}}",
+  "chamferLength": "Anschnittlänge",
+  "minDrillDepth": "Min. Kernlochbohrtiefe",
+  "drillNote": "Zylindrische Bohrtiefe (ohne Bohrerspitze)",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "standardNote": "Anschnittlängen nach DIN 2197 (einheitlich bei Ceratizit UNI, Garant, Walter, Sandvik, Gühring usw.). Für volles Gewinde auf Tiefe t muss der Bohrer um die Anschnittlänge tiefer fahren."
+}

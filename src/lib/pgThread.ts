@@ -23,6 +23,8 @@ const r2 = (v: number) => Math.round(v * 100 + 1e-7) / 100;
 const r3 = (v: number) => Math.round(v * 1000 + 1e-7) / 1000;
 const r1 = (v: number) => Math.round(v * 10 + 1e-7) / 10;
 
+export type PgLimits = { max: number; min: number };
+
 export type PgResult = {
   id: string;
   d: number;
@@ -32,6 +34,16 @@ export type PgResult = {
   R: number;
   d2: number;
   d1: number;
+  bolt: {
+    major: PgLimits;
+    pitch: PgLimits;
+    minor: PgLimits;
+  };
+  nut: {
+    major: PgLimits;
+    pitch: PgLimits;
+    minor: PgLimits;
+  };
   drill: number;
   metric?: string;
 };
@@ -39,6 +51,11 @@ export type PgResult = {
 export const calcPg = (s: PgSize): PgResult => {
   const P = 25.4 / s.tpi;
   const H1 = r2(0.4766 * P);
+  const d2 = r2(s.d - H1);
+  const d1 = r2(s.d - 2 * H1);
+  // Tolerancje wg DIN 40430: Pg 7–16: śruba 0/-0.20, nakrętka +0.15/0; Pg 21–48: śruba 0/-0.30, nakrętka +0.25/0
+  const extTol = s.d <= 22.5 ? 0.2 : 0.3;
+  const intTol = s.d <= 22.5 ? 0.15 : 0.25;
   return {
     id: s.id,
     d: s.d,
@@ -46,8 +63,18 @@ export const calcPg = (s: PgSize): PgResult => {
     P: r3(P),
     H1,
     R: r2(0.1066 * P),
-    d2: r2(s.d - H1),
-    d1: r2(s.d - 2 * H1),
+    d2,
+    d1,
+    bolt: {
+      major: { max: s.d, min: r2(s.d - extTol) },
+      pitch: { max: d2, min: r2(d2 - extTol) },
+      minor: { max: d1, min: r2(d1 - extTol) },
+    },
+    nut: {
+      major: { min: s.d, max: r2(s.d + intTol) },
+      pitch: { min: d2, max: r2(d2 + intTol) },
+      minor: { min: d1, max: r2(d1 + intTol) },
+    },
     drill: r1(s.d - 2 * H1),
     metric: s.metric,
   };

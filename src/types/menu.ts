@@ -10,6 +10,7 @@ import {
   Calculator,
   Thermometer,
   Database,
+  ArrowDownToLine,
 } from 'lucide-react';
 import {
   MillChamferIcon,
@@ -56,6 +57,7 @@ export const LUCIDE_ICONS: unknown[] = [
   Calculator,
   Thermometer,
   Database,
+  ArrowDownToLine,
 ];
 
 export const ALL_TILES: TileDefinition[] = [
@@ -65,7 +67,9 @@ export const ALL_TILES: TileDefinition[] = [
   { id: 'tolerances', labelKey: 'tiles.tolerances', icon: Ruler, route: '/tolerancje' },
   { id: 'threads', labelKey: 'tiles.threads', icon: ThreadIcon, route: '/gwinty' },
   { id: 'iso2768', labelKey: 'tiles.iso2768', icon: CaliperIcon, route: '/tolerancje-iso-2768' },
+  { id: 'isoIt', labelKey: 'tiles.isoIt', icon: CaliperIcon, route: '/tolerancje-it', isNew: true },
   { id: 'helixAngle', labelKey: 'tiles.helixAngle', icon: HelixAngleIcon, route: '/kat-linii-srubowej' },
+  { id: 'tapDepth', labelKey: 'tiles.tapDepth', icon: ArrowDownToLine, route: '/glebokosc-gwintownika', isNew: true },
   { id: 'taper', labelKey: 'tiles.taper', icon: LatheChamferIcon, route: '/kalkulator-stozkow' },
   { id: 'millChamfer', labelKey: 'chamfer:tile', icon: MillChamferIcon, route: '/faza-frezem' },
   { id: 'cone', labelKey: 'tiles.cone', icon: DrillIcon, route: '/stozek' },
@@ -121,7 +125,9 @@ export const MENU_SECTIONS: MenuSection[] = [
       TILE_MAP.get('tolerances')!,
       TILE_MAP.get('threads')!,
       TILE_MAP.get('iso2768')!,
+      TILE_MAP.get('isoIt')!,
       TILE_MAP.get('helixAngle')!,
+      TILE_MAP.get('tapDepth')!,
     ],
   },
   {

@@ -1,0 +1,38 @@
+{
+  "title": "Głębokość gwintowania (DIN 2197)",
+  "shortTitle": "Głębokość gwintownika",
+  "tapType": "Rodzaj gwintownika i otworu",
+  "forms": {
+    "B": {
+      "label": "Przelotowy (Forma B)",
+      "hint": "Nakrój 3,5–5×P"
+    },
+    "C": {
+      "label": "Nieprzelotowy (Forma C)",
+      "hint": "Nakrój 2–3×P"
+    },
+    "E": {
+      "label": "Krótki (Forma E)",
+      "hint": "Nakrój 1,5–2×P"
+    },
+    "custom": {
+      "label": "Własny",
+      "hint": "Dowolna liczba zwojów"
+    }
+  },
+  "customTurns": "Liczba zwojów nakroju",
+  "quickThread": "Szybki wybór gwintu (M)",
+  "pitchLabel": "Skok gwintu P (mm)",
+  "requiredDepth": "Wymagana głębokość pełnego gwintu t (mm)",
+  "wallThickness": "Grubość ścianki / pełnego gwintu t (mm)",
+  "chipClearance": "Zapas na wióry pod gwintownikiem (mm)",
+  "enterPrompt": "Wpisz wymaganą głębokość gwintu t, aby obliczyć minimalne zagłębienie gwintownika.",
+  "safeDepthResult": "Minimalna bezpieczna głębokość (Z)",
+  "rangeMinSafe": "Zakres normy: od {{min}} do {{max}} {{unit}}",
+  "chamferLength": "Długość nakroju gwintownika",
+  "minDrillDepth": "Min. głębokość otworu (wiertła)",
+  "drillNote": "Część walcowa otworu (bez stożka wiertła)",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "standardNote": "Długości nakroju wg normy DIN 2197 (wspólne dla Ceratizit UNI, Garant, Walter, Sandvik, Gühring, Fanar i innych). Aby uzyskać pełny zarys gwintu na głębokości t, czoło gwintownika musi wejść głębiej o długość nakroju."
+}

@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Odśwież",
     "changelog": "Historia zmian",
-    "version": "v1.2.1",
+    "version": "v1.4.0",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Ustawienia",
     "feedback": "Zgłoś błąd / Sugestia",
@@ -37,6 +37,18 @@
       "update": "Aktualizacja",
       "fix": "Poprawka"
     },
+    "v140": [
+      "Nowa zakładka Głębokość gwintownika (DIN 2197): obliczanie minimalnego zagłębienia Z oraz głębokości wiercenia dla gwintowników przelotowych (Forma B), nieprzelotowych (Forma C), krótkich (Forma E) i własnych (kompatybilne z Ceratizit UNI i innymi producentami)"
+    ],
+    "v132": [
+      "Podcięcia DIN 509: zastąpiono niespójne grafiki nowymi, spójnymi kolorystycznie i rozmiarowo rysunkami wektorowymi SVG dla form E, F, G i H"
+    ],
+    "v131": [
+      "Audyt i poprawki tolerancji gwintów: dodano klasy A/B dla BSP (ISO 228-1), klasy BS 84 (Close/Medium/Free/Normal) dla BSW/BSF, tolerancje DIN 40430 dla Pg, tolerancje sprawdzianów dla NPT i BSPT oraz poprawiono błędy w M1.4×0.3, M33×3.5, Acme, UN, Rd i HeliCoil"
+    ],
+    "v130": [
+      "Nowa zakładka Tolerancje IT (ISO 286-1: IT1–IT18) z kalkulatorem odchyłek symetrycznych (±IT/2), otworu (+IT/0) i wałka (0/-IT) oraz interaktywną tabelą normy"
+    ],
     "v121": [
       "Optymalizacja podstrony statystyk (/stats): odfiltrowanie obcych ścieżek z rankingu kalkulatorów oraz dopasowanie marginesów górnych do Dynamic Island i wcięcia ekranu na iPhone"
     ],

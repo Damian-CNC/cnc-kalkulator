@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Obnovit",
     "changelog": "Historie změn",
-    "version": "v1.2.1",
+    "version": "v1.4.0",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Nastavení",
     "feedback": "Nahlásit chybu / Návrh",
@@ -37,6 +37,18 @@
       "update": "Aktualizace",
       "fix": "Oprava"
     },
+    "v140": [
+      "Nová záložka Hloubka závitníku (DIN 2197): výpočet minimální bezpečné hloubky Z a předvrtání pro průchozí (Forma B), slepé (Forma C), krátký náběh (Forma E) a vlastní závitníky"
+    ],
+    "v132": [
+      "Zápichy DIN 509: nejednotné obrázky nahrazeny jednotnými, přehlednými vektorovými SVG výkresy pro tvary E, F, G a H"
+    ],
+    "v131": [
+      "Audit a opravy tolerancí závitů: přidány třídy A/B pro BSP (ISO 228-1), třídy BS 84 pro BSW/BSF, tolerance DIN 40430 pro Pg, kalibrační tolerance pro NPT a BSPT a opravy u M1.4×0.3, M33×3.5, Acme, UN, Rd a HeliCoil"
+    ],
+    "v130": [
+      "Nová záložka Tolerance IT (ISO 286-1: IT1–IT18) se symetrickým (±IT/2), děrovým (+IT/0) a hřídelovým (0/-IT) režimem a interaktivní tabulkou normy"
+    ],
     "v121": [
       "Optimalizace stránky statistik (/stats): odfiltrování cizích cest z žebříčku kalkulátorů a úprava horního odsazení pro Dynamic Island na iPhone"
     ],

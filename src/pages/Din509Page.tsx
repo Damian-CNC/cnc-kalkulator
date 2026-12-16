@@ -14,10 +14,9 @@ import {
 import usePersistedState from '@/hooks/usePersistedState';
 import ClearFab from '@/components/ClearFab';
 import useLength from '@/hooks/useLength';
+import Din509Drawing from '@/components/Din509Drawing';
 
 const TYPES: Din509Type[] = ['E', 'F', 'G', 'H'];
-
-const imageForType = (type: Din509Type) => `${import.meta.env.BASE_URL}din509/form-${type.toLowerCase()}.jpg`;
 
 const Din509Page = () => {
   const L = useLength('mm');
@@ -127,12 +126,8 @@ const Din509Page = () => {
 
         {/* Right Column: Image, Results & Table */}
         <div className="space-y-4">
-          <div className="w-full flex items-center justify-center p-4 bg-zinc-950/80 border border-zinc-800 rounded-xl min-h-[220px]">
-            <img
-              src={imageForType(type)}
-              alt={t('din509:drawingAlt', { type })}
-              className="max-h-56 w-auto max-w-full object-contain rounded-lg"
-            />
+          <div className="w-full flex items-center justify-center p-2 sm:p-4 bg-zinc-950/80 border border-zinc-800 rounded-xl">
+            <Din509Drawing type={type} />
           </div>
 
           {/* Results */}

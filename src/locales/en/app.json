@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Refresh",
     "changelog": "Changelog",
-    "version": "v1.2.1",
+    "version": "v1.4.0",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Settings",
     "feedback": "Report bug / Suggestion",
@@ -37,6 +37,18 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v140": [
+      "New Tap Depth tab (DIN 2197): calculates minimum safe Z tap depth and pre-drill depth for through-hole (Form B), blind-hole (Form C), short-chamfer (Form E), and custom taps (Ceratizit UNI & universal DIN 2197)"
+    ],
+    "v132": [
+      "DIN 509 undercuts: replaced inconsistent raster images with unified, sharp SVG technical drawings for Forms E, F, G, and H"
+    ],
+    "v131": [
+      "Thread tolerance audit & fixes: added Class A/B for BSP (ISO 228-1), BS 84 classes (Close/Medium/Free/Normal) for BSW/BSF, DIN 40430 limits for Pg, gauge tolerances for NPT & BSPT, plus accuracy fixes in M1.4×0.3, M33×3.5, Acme, UN, Rd, and HeliCoil"
+    ],
+    "v130": [
+      "New IT Tolerances tab (ISO 286-1: IT1–IT18) with symmetric (±IT/2), hole (+IT/0), and shaft (0/-IT) deviation modes plus an interactive standard lookup table"
+    ],
     "v121": [
       "Analytics optimization (/stats): filtered out non-CNC paths from top calculators ranking and adjusted top safe-area padding for iPhone Dynamic Island and notch"
     ],

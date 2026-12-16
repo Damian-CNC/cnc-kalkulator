@@ -1,0 +1,38 @@
+{
+  "title": "Profondità maschiatura (DIN 2197)",
+  "shortTitle": "Profondità maschio",
+  "tapType": "Tipo di maschio e foro",
+  "forms": {
+    "B": {
+      "label": "Foro passante (Forma B)",
+      "hint": "Imbocco 3,5–5×P"
+    },
+    "C": {
+      "label": "Foro cieco (Forma C)",
+      "hint": "Imbocco 2–3×P"
+    },
+    "E": {
+      "label": "Imbocco corto (Forma E)",
+      "hint": "Imbocco 1,5–2×P"
+    },
+    "custom": {
+      "label": "Personalizzato",
+      "hint": "Numero giri libero"
+    }
+  },
+  "customTurns": "Numero di filetti d'imbocco",
+  "quickThread": "Selezione rapida filetto (M)",
+  "pitchLabel": "Passo P (mm)",
+  "requiredDepth": "Profondità utile richiesta t (mm)",
+  "wallThickness": "Spessore parete / filetto t (mm)",
+  "chipClearance": "Spazio trucioli sul fondo (mm)",
+  "enterPrompt": "Inserisci la profondità utile t per calcolare la quota minima Z del maschio.",
+  "safeDepthResult": "Profondità minima sicura (Z)",
+  "rangeMinSafe": "Intervallo norma: da {{min}} a {{max}} {{unit}}",
+  "chamferLength": "Lunghezza imbocco maschio",
+  "minDrillDepth": "Profondità min. preforo",
+  "drillNote": "Parte cilindrica del foro (esclusa punta)",
+  "copy": "Copia",
+  "copied": "Copiato",
+  "standardNote": "Lunghezze d'imbocco secondo DIN 2197 (standard per Ceratizit UNI, Garant, Walter, Sandvik, Gühring ecc.). Per ottenere il profilo completo a quota t, il maschio deve scendere dell'imbocco."
+}
