@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Odśwież",
     "changelog": "Historia zmian",
-    "version": "v1.4.1",
+    "version": "v1.4.2",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Ustawienia",
     "feedback": "Zgłoś błąd / Sugestia",
@@ -37,6 +37,9 @@
       "update": "Aktualizacja",
       "fix": "Poprawka"
     },
+    "v142": [
+      "Odświeżono ikonę zakładki Gwinty: nowy pionowy zarys gwintownika z nakrojem"
+    ],
     "v141": [
       "Głębokość gwintownika: przyjęcie średniej wartości nakroju dla wszystkich form (B: 4,25×P, C: 2,5×P, E: 1,75×P), usunięcie pola zapasu na wióry oraz wyliczanie min. głębokości wiercenia jako Z + 1 mm + stożek wiertła 118°"
     ],

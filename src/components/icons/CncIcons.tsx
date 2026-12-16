@@ -68,22 +68,25 @@ export const MillChamferIcon = memo((p: CncIconProps) => (
 MillChamferIcon.displayName = 'MillChamferIcon';
 
 /* ------------------------------------------------------------------ */
-/* 2. Gwinty — widok boczny śruby, opcjonalna literka w rogu           */
+/* 2. Gwinty — zarys pionowego gwintownika (zęby tylko po bokach)     */
 /* ------------------------------------------------------------------ */
 export const ThreadIcon = memo(({ badge, ...p }: CncIconProps & { badge?: string }) => {
-  const dy = badge ? 5 : -1;
+  const dx = badge ? -8 : 0;
   const size = !badge ? 0 : badge.length === 1 ? 20 : badge.length === 2 ? 16 : 13;
   return (
     <Base {...p}>
-      <g transform={`translate(0 ${dy})`}>
-        {/* łeb */}
-        <rect x="4" y="16" width="14" height="38" rx="1.5" fill="currentColor" fillOpacity={0.2} />
-        <path d="M4 25 H18 M4 45 H18" strokeWidth={1.75} />
-        {/* trzon z zarysem gwintu */}
-        <path d="M18 23 H54 L60 29 V41 L54 47 H18 Z" />
-        <path d="M26 47 L31 23 M34 47 L39 23 M42 47 L47 23 M50 47 L54 28" />
-        {/* oś */}
-        <line x1="1" y1="35" x2="63" y2="35" {...axisProps} />
+      <g transform={`translate(${dx} 0)`}>
+        {/* trzpień */}
+        <rect x="26" y="4" width="12" height="14" fill="currentColor" fillOpacity={0.2} stroke="none" />
+        {/* obrys gwintownika z zębami po bokach i stożkowym nakrojem */}
+        <path
+          d="M26 18 V4 H38 V18 L42 20 L47 23 L42 26 L47 29 L42 32 L47 35 L42 38 L47 41 L42 44 L45 47 L41 50 L43 53 L40 56 L41 58 L38 60 H26 L23 58 L24 56 L21 53 L23 50 L19 47 L22 44 L17 41 L22 38 L17 35 L22 32 L17 29 L22 26 L17 23 L22 20 Z"
+          fill="currentColor"
+          fillOpacity={0.08}
+        />
+        <line x1="26" y1="18" x2="38" y2="18" strokeWidth={1.6} />
+        {/* oś symetrii */}
+        <line x1="32" y1="1" x2="32" y2="63" {...axisProps} />
       </g>
       {badge && (
         <text

@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aktualisieren",
     "changelog": "Änderungsverlauf",
-    "version": "v1.4.1",
+    "version": "v1.4.2",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Einstellungen",
     "feedback": "Fehler / Vorschlag melden",
@@ -37,6 +37,9 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v142": [
+      "Icon der Kachel Gewinde aktualisiert: vertikale Gewindebohrer-Kontur mit Anschnitt"
+    ],
     "v141": [
       "Gewindetiefe: Umstellung auf mittleren Anschnitt für alle Formen (B: 4,25×P, C: 2,5×P, E: 1,75×P), Entfernen des Spanraumfelds und Berechnung der min. Bohrtiefe als Z + 1 mm + 118°-Bohrerspitze"
     ],

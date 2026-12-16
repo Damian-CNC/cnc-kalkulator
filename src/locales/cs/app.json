@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Obnovit",
     "changelog": "Historie změn",
-    "version": "v1.4.1",
+    "version": "v1.4.2",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Nastavení",
     "feedback": "Nahlásit chybu / Návrh",
@@ -37,6 +37,9 @@
       "update": "Aktualizace",
       "fix": "Oprava"
     },
+    "v142": [
+      "Aktualizována ikona dlaždice Závity: svislý obrys závitníku s náběhem"
+    ],
     "v141": [
       "Hloubka závitníku: použití průměrného náběhu pro všechny formy (B: 4,25×P, C: 2,5×P, E: 1,75×P), odstranění pole rezervy a výpočet min. vrtání jako Z + 1 mm + kužel vrtáku 118°"
     ],

@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Obnoviť",
     "changelog": "Zoznam zmien",
-    "version": "v1.4.1",
+    "version": "v1.4.2",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Nastavenia",
     "feedback": "Nahlásiť chybu / Návrh",
@@ -37,6 +37,9 @@
       "update": "Aktualizácia",
       "fix": "Oprava"
     },
+    "v142": [
+      "Aktualizovaná ikona dlaždice Závity: zvislý obrys závitníka s nábehom"
+    ],
     "v141": [
       "Hĺbka závitníka: použitie priemerného nábehu pre všetky formy (B: 4,25×P, C: 2,5×P, E: 1,75×P), odstránenie poľa rezervy a výpočet min. vŕtania ako Z + 1 mm + kužeľ vrtáka 118°"
     ],
