@@ -5,15 +5,15 @@
   "forms": {
     "B": {
       "label": "Agujero pasante (Forma B)",
-      "hint": "Entrada 3,5–5×P"
+      "hint": "Media 4,25×P (3,5–5×P)"
     },
     "C": {
       "label": "Agujero ciego (Forma C)",
-      "hint": "Entrada 2–3×P"
+      "hint": "Media 2,5×P (2–3×P)"
     },
     "E": {
       "label": "Entrada corta (Forma E)",
-      "hint": "Entrada 1,5–2×P"
+      "hint": "Media 1,75×P (1,5–2×P)"
     },
     "custom": {
       "label": "Personalizado",
@@ -23,16 +23,16 @@
   "customTurns": "Número de hilos de entrada",
   "quickThread": "Selección rápida de rosca (M)",
   "pitchLabel": "Paso P (mm)",
+  "drillDiameter": "Diámetro de broca (mm)",
   "requiredDepth": "Profundidad útil requerida t (mm)",
   "wallThickness": "Espesor de pared / rosca t (mm)",
-  "chipClearance": "Holgura para viruta (mm)",
   "enterPrompt": "Introduce la profundidad útil t para calcular la cota mínima Z del macho.",
-  "safeDepthResult": "Profundidad mínima segura (Z)",
-  "rangeMinSafe": "Rango norma: de {{min}} a {{max}} {{unit}}",
-  "chamferLength": "Longitud de entrada del macho",
-  "minDrillDepth": "Profundidad mín. de taladrado",
-  "drillNote": "Parte cilíndrica (sin la punta de la broca)",
+  "safeDepthResult": "Profundidad mínima de roscado (Z)",
+  "meanFormula": "Entrada media: t + {{turns}} × P",
+  "chamferLength": "Longitud media de entrada",
+  "minDrillDepth": "Profundidad mín. taladro (con punta 118°)",
+  "drillNote": "Z + 1 mm + cono 118° ({{cone}} {{unit}})",
   "copy": "Copiar",
   "copied": "Copiado",
-  "standardNote": "Longitudes de entrada según DIN 2197 (estándar en Ceratizit UNI, Garant, Walter, Sandvik, Gühring, etc.). Para lograr perfil completo a profundidad t, el macho debe avanzar la longitud de entrada."
+  "standardNote": "Longitudes de entrada según DIN 2197 (estándar en Ceratizit UNI, Garant, Walter, Sandvik, Gühring, etc.). El cálculo utiliza el valor medio del rango de entrada."
 }

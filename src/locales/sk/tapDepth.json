@@ -5,15 +5,15 @@
   "forms": {
     "B": {
       "label": "Priechodná (Forma B)",
-      "hint": "Nábeh 3,5–5×P"
+      "hint": "Priem. 4,25×P (3,5–5×P)"
     },
     "C": {
       "label": "Slepá diera (Forma C)",
-      "hint": "Nábeh 2–3×P"
+      "hint": "Priem. 2,5×P (2–3×P)"
     },
     "E": {
       "label": "Krátky nábeh (Forma E)",
-      "hint": "Nábeh 1,5–2×P"
+      "hint": "Priem. 1,75×P (1,5–2×P)"
     },
     "custom": {
       "label": "Vlastný",
@@ -23,16 +23,16 @@
   "customTurns": "Počet závitov nábehu",
   "quickThread": "Rýchly výber závitu (M)",
   "pitchLabel": "Stúpanie P (mm)",
+  "drillDiameter": "Priemer vrtáka pod závit (mm)",
   "requiredDepth": "Požadovaná hĺbka plného závitu t (mm)",
   "wallThickness": "Hrúbka steny / plného závitu t (mm)",
-  "chipClearance": "Rezerva na triesky pod závitníkom (mm)",
   "enterPrompt": "Zadajte požadovanú hĺbku závitu t pre výpočet minimálnej hĺbky Z.",
-  "safeDepthResult": "Minimálna bezpečná hĺbka (Z)",
-  "rangeMinSafe": "Rozsah normy: {{min}} až {{max}} {{unit}}",
-  "chamferLength": "Dĺžka nábehu závitníka",
-  "minDrillDepth": "Min. hĺbka vŕtania",
-  "drillNote": "Valcová časť diery (bez špičky vrtáka)",
+  "safeDepthResult": "Minimálna hĺbka závitovania (Z)",
+  "meanFormula": "Priemerný nábeh: t + {{turns}} × P",
+  "chamferLength": "Priemerná dĺžka nábehu",
+  "minDrillDepth": "Min. hĺbka vŕtania (vr. kužeľa 118°)",
+  "drillNote": "Z + 1 mm + kužeľ 118° ({{cone}} {{unit}})",
   "copy": "Kopírovať",
   "copied": "Skopírované",
-  "standardNote": "Dĺžky nábehu podľa normy DIN 2197 (zhodné pre Ceratizit UNI, Garant, Walter, Sandvik, Gühring, Fanar atď.). Pre plný profil v hĺbke t musí závitník zájsť o dĺžku nábehu hlbšie."
+  "standardNote": "Dĺžky nábehu podľa normy DIN 2197 (zhodné pre Ceratizit UNI, Garant, Walter, Sandvik, Gühring, Fanar atď.). Výpočet používa priemernú hodnotu z rozsahu nábehu."
 }

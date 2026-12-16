@@ -5,15 +5,15 @@
   "forms": {
     "B": {
       "label": "通り穴 (B形)",
-      "hint": "食付き 3.5–5山"
+      "hint": "平均 4.25×P (3.5–5山)"
     },
     "C": {
       "label": "止り穴 (C形)",
-      "hint": "食付き 2–3山"
+      "hint": "平均 2.5×P (2–3山)"
     },
     "E": {
       "label": "短食付き (E形)",
-      "hint": "食付き 1.5–2山"
+      "hint": "平均 1.75×P (1.5–2山)"
     },
     "custom": {
       "label": "任意設定",
@@ -23,16 +23,16 @@
   "customTurns": "食付き部の山数",
   "quickThread": "ねじ呼び径クイック選択 (M)",
   "pitchLabel": "ピッチ P (mm)",
+  "drillDiameter": "下穴ドリル径 (mm)",
   "requiredDepth": "必要有効ねじ深さ t (mm)",
   "wallThickness": "板厚 / 有効ねじ長さ t (mm)",
-  "chipClearance": "タップ先端の切りくず逃げ代 (mm)",
   "enterPrompt": "必要ねじ深さ t を入力すると、最小タップ深さ Z を計算します。",
-  "safeDepthResult": "最小安全タップ深さ (Z)",
-  "rangeMinSafe": "規格範囲: {{min}} ～ {{max}} {{unit}}",
-  "chamferLength": "タップ食付き部長さ",
-  "minDrillDepth": "最小下穴深さ（円筒部）",
-  "drillNote": "ドリル先端角を除く円筒部深さ",
+  "safeDepthResult": "最小タップ深さ (Z)",
+  "meanFormula": "平均食付き: t + {{turns}} × P",
+  "chamferLength": "平均食付き長さ",
+  "minDrillDepth": "最小下穴深さ（118°先端含む）",
+  "drillNote": "Z + 1 mm + 118°先端角 ({{cone}} {{unit}})",
   "copy": "コピー",
   "copied": "コピー済み",
-  "standardNote": "食付き長さは DIN 2197 に準拠（Ceratizit UNI、Garant、Walter、Sandvik、Gühring 等の標準仕様）。深さ t まで完全ねじ山を形成するには、食付き長さ分だけ深く送る必要があります。"
+  "standardNote": "食付き長さは DIN 2197 に準拠（Ceratizit UNI、Garant、Walter、Sandvik、Gühring 等の標準仕様）。各形式の食付き範囲の平均値で計算します。"
 }

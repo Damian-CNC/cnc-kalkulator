@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Refresh",
     "changelog": "Changelog",
-    "version": "v1.4.0",
+    "version": "v1.4.1",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Settings",
     "feedback": "Report bug / Suggestion",
@@ -37,6 +37,9 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v141": [
+      "Tap Depth: switched to arithmetic mean chamfer turns across all forms (B: 4.25×P, C: 2.5×P, E: 1.75×P), removed chip clearance input, and set min. blind drill depth to Z + 1 mm + 118° drill point cone"
+    ],
     "v140": [
       "New Tap Depth tab (DIN 2197): calculates minimum safe Z tap depth and pre-drill depth for through-hole (Form B), blind-hole (Form C), short-chamfer (Form E), and custom taps (Ceratizit UNI & universal DIN 2197)"
     ],

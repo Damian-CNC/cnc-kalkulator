@@ -5,15 +5,15 @@
   "forms": {
     "B": {
       "label": "Durchgangsloch (Form B)",
-      "hint": "Anschnitt 3,5–5×P"
+      "hint": "Ø 4,25×P (3,5–5×P)"
     },
     "C": {
       "label": "Sackloch (Form C)",
-      "hint": "Anschnitt 2–3×P"
+      "hint": "Ø 2,5×P (2–3×P)"
     },
     "E": {
       "label": "Kurzanschnitt (Form E)",
-      "hint": "Anschnitt 1,5–2×P"
+      "hint": "Ø 1,75×P (1,5–2×P)"
     },
     "custom": {
       "label": "Benutzerdefiniert",
@@ -23,16 +23,16 @@
   "customTurns": "Anzahl Anschnittgänge",
   "quickThread": "Schnellauswahl Gewinde (M)",
   "pitchLabel": "Steigung P (mm)",
+  "drillDiameter": "Kernlochbohrer-Ø (mm)",
   "requiredDepth": "Erforderliche Nutzgewindetiefe t (mm)",
   "wallThickness": "Wandstärke / Gewindelänge t (mm)",
-  "chipClearance": "Spanraum unter Gewindebohrer (mm)",
   "enterPrompt": "Nutzgewindetiefe t eingeben, um die minimale Zustelltiefe Z zu berechnen.",
-  "safeDepthResult": "Minimale sichere Tiefe (Z)",
-  "rangeMinSafe": "Normbereich: {{min}} bis {{max}} {{unit}}",
-  "chamferLength": "Anschnittlänge",
-  "minDrillDepth": "Min. Kernlochbohrtiefe",
-  "drillNote": "Zylindrische Bohrtiefe (ohne Bohrerspitze)",
+  "safeDepthResult": "Minimale Gewindetiefe (Z)",
+  "meanFormula": "Mittlerer Anschnitt: t + {{turns}} × P",
+  "chamferLength": "Mittlere Anschnittlänge",
+  "minDrillDepth": "Min. Bohrtiefe (inkl. 118°-Spitze)",
+  "drillNote": "Z + 1 mm + 118°-Spitze ({{cone}} {{unit}})",
   "copy": "Kopieren",
   "copied": "Kopiert",
-  "standardNote": "Anschnittlängen nach DIN 2197 (einheitlich bei Ceratizit UNI, Garant, Walter, Sandvik, Gühring usw.). Für volles Gewinde auf Tiefe t muss der Bohrer um die Anschnittlänge tiefer fahren."
+  "standardNote": "Anschnittlängen nach DIN 2197 (einheitlich bei Ceratizit UNI, Garant, Walter, Sandvik, Gühring usw.). Die Berechnung verwendet den Mittelwert des jeweiligen Anschnittbereichs."
 }

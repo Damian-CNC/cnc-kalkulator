@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Obnovit",
     "changelog": "Historie změn",
-    "version": "v1.4.0",
+    "version": "v1.4.1",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Nastavení",
     "feedback": "Nahlásit chybu / Návrh",
@@ -37,6 +37,9 @@
       "update": "Aktualizace",
       "fix": "Oprava"
     },
+    "v141": [
+      "Hloubka závitníku: použití průměrného náběhu pro všechny formy (B: 4,25×P, C: 2,5×P, E: 1,75×P), odstranění pole rezervy a výpočet min. vrtání jako Z + 1 mm + kužel vrtáku 118°"
+    ],
     "v140": [
       "Nová záložka Hloubka závitníku (DIN 2197): výpočet minimální bezpečné hloubky Z a předvrtání pro průchozí (Forma B), slepé (Forma C), krátký náběh (Forma E) a vlastní závitníky"
     ],

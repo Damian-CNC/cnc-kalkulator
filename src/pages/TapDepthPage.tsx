@@ -14,27 +14,28 @@ type TapForm = 'B' | 'C' | 'E' | 'custom';
 
 const TAP_FORMS: readonly TapForm[] = ['B', 'C', 'E', 'custom'] as const;
 
-const FORM_SPECS: Record<Exclude<TapForm, 'custom'>, { minTurns: number; maxTurns: number }> = {
-  B: { minTurns: 3.5, maxTurns: 5.0 }, // Przelotowy (Spiral point)
-  C: { minTurns: 2.0, maxTurns: 3.0 }, // Nieprzelotowy (Spiral flute)
-  E: { minTurns: 1.5, maxTurns: 2.0 }, // Krótki nakrój
+const FORM_SPECS: Record<Exclude<TapForm, 'custom'>, { minTurns: number; maxTurns: number; avgTurns: number }> = {
+  B: { minTurns: 3.5, maxTurns: 5.0, avgTurns: 4.25 }, // Przelotowy (Spiral point)
+  C: { minTurns: 2.0, maxTurns: 3.0, avgTurns: 2.5 },  // Nieprzelotowy (Spiral flute)
+  E: { minTurns: 1.5, maxTurns: 2.0, avgTurns: 1.75 }, // Krótki nakrój
 };
 
 const QUICK_THREADS = [
-  { label: 'M3', pitch: 0.5 },
-  { label: 'M4', pitch: 0.7 },
-  { label: 'M5', pitch: 0.8 },
-  { label: 'M6', pitch: 1.0 },
-  { label: 'M8', pitch: 1.25 },
-  { label: 'M10', pitch: 1.5 },
-  { label: 'M12', pitch: 1.75 },
-  { label: 'M14', pitch: 2.0 },
-  { label: 'M16', pitch: 2.0 },
-  { label: 'M20', pitch: 2.5 },
-  { label: 'M24', pitch: 3.0 },
+  { label: 'M3', pitch: 0.5, drill: 2.5 },
+  { label: 'M4', pitch: 0.7, drill: 3.3 },
+  { label: 'M5', pitch: 0.8, drill: 4.2 },
+  { label: 'M6', pitch: 1.0, drill: 5.0 },
+  { label: 'M8', pitch: 1.25, drill: 6.8 },
+  { label: 'M10', pitch: 1.5, drill: 8.5 },
+  { label: 'M12', pitch: 1.75, drill: 10.2 },
+  { label: 'M14', pitch: 2.0, drill: 12.0 },
+  { label: 'M16', pitch: 2.0, drill: 14.0 },
+  { label: 'M20', pitch: 2.5, drill: 17.5 },
+  { label: 'M24', pitch: 3.0, drill: 21.0 },
 ] as const;
 
 const MM = 25.4;
+const HALF_DRILL_CONE_TAN = Math.tan((59 * Math.PI) / 180); // 118° / 2 = 59°
 
 const TapDepthPage = () => {
   const { t } = useTranslation('tapDepth');
@@ -43,58 +44,53 @@ const TapDepthPage = () => {
 
   const [form, setForm] = useQueryState<TapForm>('form', 'C', TAP_FORMS, 'tapdepth-form');
   const [pitchInput, setPitchInput] = usePersistedState<string>('tapdepth-pitch', '1.5');
+  const [drillInput, setDrillInput] = usePersistedState<string>('tapdepth-drill', '8.5');
   const [depthInput, setDepthInput] = usePersistedState<string>('tapdepth-depth', '');
-  const [customTurnsInput, setCustomTurnsInput] = usePersistedState<string>('tapdepth-turns', '3');
-  const [clearanceInput, setClearanceInput] = usePersistedState<string>('tapdepth-clearance', '2');
+  const [customTurnsInput, setCustomTurnsInput] = usePersistedState<string>('tapdepth-turns', '2.5');
   const [copied, setCopied] = useState(false);
 
   const isThrough = form === 'B';
 
   const pitchTyped = parseDecimal(pitchInput);
+  const drillTyped = parseDecimal(drillInput);
   const depthTyped = parseDecimal(depthInput);
   const customTurnsTyped = parseDecimal(customTurnsInput);
-  const clearanceTyped = parseDecimal(clearanceInput);
 
   const pitchMm = pitchTyped === null ? null : L.isImperial ? pitchTyped * MM : pitchTyped;
+  const drillDiaMm = drillTyped === null ? null : L.isImperial ? drillTyped * MM : drillTyped;
   const depthMm = depthTyped === null ? null : L.isImperial ? depthTyped * MM : depthTyped;
-  const clearanceMm =
-    clearanceTyped === null || clearanceTyped < 0
-      ? 0
-      : L.isImperial
-        ? clearanceTyped * MM
-        : clearanceTyped;
 
-  const turns = useMemo(() => {
+  const avgTurns = useMemo(() => {
     if (form === 'custom') {
-      const n = customTurnsTyped !== null && customTurnsTyped > 0 ? customTurnsTyped : 0;
-      return { min: n, max: n };
+      return customTurnsTyped !== null && customTurnsTyped > 0 ? customTurnsTyped : 0;
     }
-    const spec = FORM_SPECS[form];
-    return { min: spec.minTurns, max: spec.maxTurns };
+    return FORM_SPECS[form].avgTurns;
   }, [form, customTurnsTyped]);
 
   const calc = useMemo(() => {
-    if (pitchMm === null || pitchMm <= 0 || depthMm === null || depthMm <= 0 || turns.max <= 0) {
+    if (pitchMm === null || pitchMm <= 0 || depthMm === null || depthMm <= 0 || avgTurns <= 0) {
       return null;
     }
-    const chamferMinMm = turns.min * pitchMm;
-    const chamferMaxMm = turns.max * pitchMm;
-    const zMinMm = depthMm + chamferMinMm;
-    const zSafeMm = depthMm + chamferMaxMm;
-    const drillMinMm = !isThrough ? zSafeMm + clearanceMm : null;
+    const chamferMm = avgTurns * pitchMm;
+    const zTapMm = depthMm + chamferMm;
+    const coneMm =
+      !isThrough && drillDiaMm !== null && drillDiaMm > 0
+        ? drillDiaMm / (2 * HALF_DRILL_CONE_TAN)
+        : null;
+    // Nieprzelotowy: 1 mm zapasu + stożek wiertła 118°
+    const drillMinMm = coneMm !== null ? zTapMm + 1 + coneMm : null;
 
     return {
-      chamferMinMm,
-      chamferMaxMm,
-      zMinMm,
-      zSafeMm,
+      chamferMm,
+      zTapMm,
+      coneMm,
       drillMinMm,
     };
-  }, [pitchMm, depthMm, turns, isThrough, clearanceMm]);
+  }, [pitchMm, depthMm, avgTurns, isThrough, drillDiaMm]);
 
   const fmt = (mm: number) => (L.isImperial ? (mm / MM).toFixed(4) : mm.toFixed(2));
 
-  const copyText = calc ? `Z = ${fmt(calc.zSafeMm)} ${L.unit}` : '';
+  const copyText = calc ? `Z = ${fmt(calc.zTapMm)} ${L.unit}` : '';
 
   const handleCopy = async () => {
     if (!copyText) return;
@@ -111,21 +107,17 @@ const TapDepthPage = () => {
   const clear = () => {
     setForm('C');
     setPitchInput(L.isImperial ? (1.5 / MM).toFixed(4) : '1.5');
+    setDrillInput(L.isImperial ? (8.5 / MM).toFixed(4) : '8.5');
     setDepthInput('');
-    setCustomTurnsInput('3');
-    setClearanceInput(L.isImperial ? (2 / MM).toFixed(3) : '2');
+    setCustomTurnsInput('2.5');
     setCopied(false);
   };
 
   const tLabel = depthMm && depthMm > 0 ? `t = ${fmt(depthMm)} ${L.unit}` : 't';
-  const chamferLabel = calc
-    ? turns.min === turns.max
-      ? `${fmt(calc.chamferMaxMm)} ${L.unit}`
-      : `${fmt(calc.chamferMinMm)}–${fmt(calc.chamferMaxMm)} ${L.unit}`
-    : `${turns.min === turns.max ? turns.max : `${turns.min}–${turns.max}`}×P`;
-  const zSafeLabel = calc ? `Z ≥ ${fmt(calc.zSafeMm)} ${L.unit}` : 'Z min';
+  const chamferLabel = calc ? `${fmt(calc.chamferMm)} ${L.unit}` : `${avgTurns}×P`;
+  const zSafeLabel = calc ? `Z = ${fmt(calc.zTapMm)} ${L.unit}` : 'Z min';
   const drillLabel =
-    !isThrough && calc?.drillMinMm ? `L ≥ ${fmt(calc.drillMinMm)} ${L.unit}` : undefined;
+    !isThrough && calc?.drillMinMm ? `L = ${fmt(calc.drillMinMm)} ${L.unit}` : undefined;
 
   return (
     <PageLayout title={t('shortTitle')} compactBottom wideDesktop>
@@ -194,7 +186,12 @@ const TapDepthPage = () => {
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {QUICK_THREADS.map((qt) => {
                   const targetStr = L.isImperial ? (qt.pitch / MM).toFixed(4) : String(qt.pitch);
-                  const active = pitchMm !== null && Math.abs(pitchMm - qt.pitch) < 0.01;
+                  const drillStr = L.isImperial ? (qt.drill / MM).toFixed(4) : String(qt.drill);
+                  const active =
+                    pitchMm !== null &&
+                    Math.abs(pitchMm - qt.pitch) < 0.01 &&
+                    drillDiaMm !== null &&
+                    Math.abs(drillDiaMm - qt.drill) < 0.05;
                   return (
                     <button
                       key={qt.label}
@@ -202,6 +199,7 @@ const TapDepthPage = () => {
                       onClick={() => {
                         triggerLight();
                         setPitchInput(targetStr);
+                        setDrillInput(drillStr);
                       }}
                       className={`px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${
                         active
@@ -245,19 +243,19 @@ const TapDepthPage = () => {
               />
             </div>
 
-            {/* Optional chip clearance for blind holes */}
+            {/* Drill diameter for 118° cone in blind holes */}
             {!isThrough && (
               <div>
                 <label className="block text-xs font-semibold text-zinc-500 mb-1.5 uppercase tracking-wider">
-                  {t('chipClearance').replace('(mm)', `(${L.unit})`)}
+                  {t('drillDiameter').replace('(mm)', `(${L.unit})`)}
                 </label>
                 <input
                   type="text"
                   inputMode="decimal"
-                  value={clearanceInput}
+                  value={drillInput}
                   onFocus={selectOnFocus}
-                  onChange={(e) => setClearanceInput(sanitizeDecimal(e.target.value))}
-                  placeholder={L.isImperial ? '0.080' : '2'}
+                  onChange={(e) => setDrillInput(sanitizeDecimal(e.target.value))}
+                  placeholder={L.isImperial ? '0.3346' : '8.5'}
                   className="input-field"
                 />
               </div>
@@ -289,17 +287,11 @@ const TapDepthPage = () => {
                       {t('safeDepthResult')}
                     </span>
                     <span className="text-2xl font-bold text-emerald-400">
-                      ≥ {fmt(calc.zSafeMm)} {L.unit}
+                      ≥ {fmt(calc.zTapMm)} {L.unit}
                     </span>
-                    {calc.zMinMm !== calc.zSafeMm && (
-                      <span className="block text-xs text-zinc-400 mt-0.5">
-                        {t('rangeMinSafe', {
-                          min: fmt(calc.zMinMm),
-                          max: fmt(calc.zSafeMm),
-                          unit: L.unit,
-                        })}
-                      </span>
-                    )}
+                    <span className="block text-xs text-zinc-400 mt-0.5">
+                      {t('meanFormula', { turns: avgTurns })}
+                    </span>
                   </div>
                   <button
                     type="button"
@@ -322,14 +314,10 @@ const TapDepthPage = () => {
                       {t('chamferLength')}
                     </span>
                     <span className="text-lg font-bold text-cyan-400">
-                      {turns.min === turns.max
-                        ? `${fmt(calc.chamferMaxMm)} ${L.unit}`
-                        : `${fmt(calc.chamferMinMm)} – ${fmt(calc.chamferMaxMm)} ${L.unit}`}
+                      {fmt(calc.chamferMm)} {L.unit}
                     </span>
                     <span className="block text-[11px] text-zinc-500 mt-0.5">
-                      {turns.min === turns.max
-                        ? `${turns.max} × P`
-                        : `${turns.min}–${turns.max} × P`}
+                      {avgTurns} × P
                     </span>
                   </div>
 
@@ -342,7 +330,10 @@ const TapDepthPage = () => {
                         ≥ {fmt(calc.drillMinMm)} {L.unit}
                       </span>
                       <span className="block text-[11px] text-zinc-500 mt-0.5">
-                        {t('drillNote')}
+                        {t('drillNote', {
+                          cone: calc.coneMm !== null ? fmt(calc.coneMm) : '—',
+                          unit: L.unit,
+                        })}
                       </span>
                     </div>
                   )}

@@ -274,20 +274,20 @@ const TapDepthDrawing = ({
             {zSafeLabel}
           </text>
 
-          {/* Dimension: L_drill (cylindrical drill depth) */}
+          {/* Dimension: L_drill (total depth including 118° drill cone) */}
           {drillLabel && (
             <>
-              <line x1="330" y1="244" x2="495" y2="244" stroke={COLORS.extLine} strokeWidth="1.2" />
+              <line x1="280" y1="272" x2="495" y2="272" stroke={COLORS.extLine} strokeWidth="1.2" />
               <line
                 x1="482"
                 y1="52"
                 x2="482"
-                y2="242"
+                y2="270"
                 stroke={COLORS.extLine}
                 strokeWidth="1.3"
                 strokeDasharray="4 3"
               />
-              <text x="492" y="264" fill={COLORS.extLine} fontFamily={FONT} fontSize="13" fontWeight="600" textAnchor="start">
+              <text x="492" y="272" fill={COLORS.extLine} fontFamily={FONT} fontSize="13" fontWeight="600" textAnchor="start" dominantBaseline="central">
                 {drillLabel}
               </text>
             </>

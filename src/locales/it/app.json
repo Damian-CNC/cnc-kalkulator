@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aggiorna",
     "changelog": "Cronologia modifiche",
-    "version": "v1.4.0",
+    "version": "v1.4.1",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Impostazioni",
     "feedback": "Segnala bug / Suggerimento",
@@ -37,6 +37,9 @@
       "update": "Aggiornamento",
       "fix": "Correzione"
     },
+    "v141": [
+      "Profondità maschio: adozione dell'imbocco medio per tutte le forme (B: 4,25×P, C: 2,5×P, E: 1,75×P), rimozione del campo trucioli e calcolo foratura min. come Z + 1 mm + cono punta 118°"
+    ],
     "v140": [
       "Nuova scheda Profondità maschio (DIN 2197): calcolo della quota minima sicura Z e profondità di preforo per maschi passanti (Forma B), ciechi (Forma C), imbocco corto (Forma E) e personalizzati"
     ],

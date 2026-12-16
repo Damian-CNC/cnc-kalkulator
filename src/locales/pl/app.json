@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Odśwież",
     "changelog": "Historia zmian",
-    "version": "v1.4.0",
+    "version": "v1.4.1",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Ustawienia",
     "feedback": "Zgłoś błąd / Sugestia",
@@ -37,6 +37,9 @@
       "update": "Aktualizacja",
       "fix": "Poprawka"
     },
+    "v141": [
+      "Głębokość gwintownika: przyjęcie średniej wartości nakroju dla wszystkich form (B: 4,25×P, C: 2,5×P, E: 1,75×P), usunięcie pola zapasu na wióry oraz wyliczanie min. głębokości wiercenia jako Z + 1 mm + stożek wiertła 118°"
+    ],
     "v140": [
       "Nowa zakładka Głębokość gwintownika (DIN 2197): obliczanie minimalnego zagłębienia Z oraz głębokości wiercenia dla gwintowników przelotowych (Forma B), nieprzelotowych (Forma C), krótkich (Forma E) i własnych (kompatybilne z Ceratizit UNI i innymi producentami)"
     ],

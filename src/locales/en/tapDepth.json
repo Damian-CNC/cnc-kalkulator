@@ -5,15 +5,15 @@
   "forms": {
     "B": {
       "label": "Through-hole (Form B)",
-      "hint": "Chamfer 3.5–5×P"
+      "hint": "Avg 4.25×P (3.5–5×P)"
     },
     "C": {
       "label": "Blind-hole (Form C)",
-      "hint": "Chamfer 2–3×P"
+      "hint": "Avg 2.5×P (2–3×P)"
     },
     "E": {
       "label": "Short chamfer (Form E)",
-      "hint": "Chamfer 1.5–2×P"
+      "hint": "Avg 1.75×P (1.5–2×P)"
     },
     "custom": {
       "label": "Custom",
@@ -23,16 +23,16 @@
   "customTurns": "Number of chamfer threads",
   "quickThread": "Quick thread preset (M)",
   "pitchLabel": "Thread pitch P (mm)",
+  "drillDiameter": "Tap drill diameter (mm)",
   "requiredDepth": "Required full thread depth t (mm)",
   "wallThickness": "Wall thickness / full thread t (mm)",
-  "chipClearance": "Chip clearance below tap (mm)",
   "enterPrompt": "Enter the required thread depth t to calculate minimum tap Z depth.",
-  "safeDepthResult": "Minimum safe tap depth (Z)",
-  "rangeMinSafe": "Standard range: {{min}} to {{max}} {{unit}}",
-  "chamferLength": "Tap chamfer lead length",
-  "minDrillDepth": "Min. pre-drill depth",
-  "drillNote": "Cylindrical hole depth (excluding drill point)",
+  "safeDepthResult": "Minimum tap depth (Z)",
+  "meanFormula": "Mean chamfer: t + {{turns}} × P",
+  "chamferLength": "Mean chamfer length",
+  "minDrillDepth": "Min. drill depth (incl. 118° point)",
+  "drillNote": "Z + 1 mm + 118° cone ({{cone}} {{unit}})",
   "copy": "Copy",
   "copied": "Copied",
-  "standardNote": "Chamfer lengths follow DIN 2197 (standard across Ceratizit UNI, Garant, Walter, Sandvik, Gühring, Dormer, Fanar). To achieve full thread profile at depth t, the tap tip must travel deeper by the chamfer lead."
+  "standardNote": "Chamfer lengths follow DIN 2197 (standard across Ceratizit UNI, Garant, Walter, Sandvik, Gühring, Dormer, Fanar). Calculations use the arithmetic mean of each form's chamfer range."
 }
