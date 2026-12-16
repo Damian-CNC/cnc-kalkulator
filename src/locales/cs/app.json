@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Obnovit",
     "changelog": "Historie změn",
-    "version": "v1.4.4",
+    "version": "v1.4.5",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Nastavení",
     "feedback": "Nahlásit chybu / Návrh",
@@ -37,6 +37,9 @@
       "update": "Aktualizace",
       "fix": "Oprava"
     },
+    "v145": [
+      "Přejmenován polský název záložky na „Głębokość gwintowania”"
+    ],
     "v144": [
       "Obnovena původní ikona Závity a přiřazena svislá ikona závitníku záložce Hloubka závitníku"
     ],

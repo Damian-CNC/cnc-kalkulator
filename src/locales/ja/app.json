@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "更新",
     "changelog": "更新履歴",
-    "version": "v1.4.4",
+    "version": "v1.4.5",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "設定",
     "feedback": "不具合報告 / ご要望",
@@ -37,6 +37,9 @@
       "update": "改善・更新",
       "fix": "修正"
     },
+    "v145": [
+      "ポーランド語のタブ名を「Głębokość gwintowania」に変更"
+    ],
     "v144": [
       "「ねじ」アイコンを元に戻し、縦型タップアイコンを「タップ加工深さ」タブに割り当て"
     ],

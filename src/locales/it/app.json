@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aggiorna",
     "changelog": "Cronologia modifiche",
-    "version": "v1.4.4",
+    "version": "v1.4.5",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Impostazioni",
     "feedback": "Segnala bug / Suggerimento",
@@ -37,6 +37,9 @@
       "update": "Aggiornamento",
       "fix": "Correzione"
     },
+    "v145": [
+      "Rinominata la scheda in polacco in „Głębokość gwintowania”"
+    ],
     "v144": [
       "Ripristinata l'icona originale Filetti e assegnata l'icona verticale del maschio alla scheda Profondità maschio"
     ],

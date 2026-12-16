@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aktualisieren",
     "changelog": "Änderungsverlauf",
-    "version": "v1.4.4",
+    "version": "v1.4.5",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Einstellungen",
     "feedback": "Fehler / Vorschlag melden",
@@ -37,6 +37,9 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v145": [
+      "Polnische Tab-Bezeichnung in „Głębokość gwintowania” geändert"
+    ],
     "v144": [
       "Ursprüngliches Gewinde-Icon wiederhergestellt und das vertikale Gewindebohrer-Icon der Kachel Gewindetiefe zugewiesen"
     ],
