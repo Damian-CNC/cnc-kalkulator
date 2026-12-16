@@ -117,16 +117,9 @@ const FormEDrawing = () => (
     <line x1={352} y1={233} x2={352} y2={256} stroke={COLORS.dim} strokeWidth={1.3} />
     <DimLabel x={352} y={302} text="t1" />
 
-    {/* 15° exit angle & z */}
-    <line x1={330} y1={233} x2={565} y2={170} stroke={COLORS.dim} strokeWidth={1.5} />
+    {/* 15° exit angle */}
+    <line x1="330" y1="233" x2="565" y2="170" stroke={COLORS.dim} strokeWidth={1.5} />
     <ExtLine x1={455} y1={233} x2={570} y2={233} />
-    <ExtLine x1={392} y1={216} x2={495} y2={216} />
-
-    {/* z vertical */}
-    <DimArrow x1={482} y1={186} x2={482} y2={215} both={false} />
-    <DimArrow x1={482} y1={263} x2={482} y2={234} both={false} />
-    <line x1={482} y1={216} x2={482} y2={233} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={482} y={279} text="z" />
 
     {/* 15° arc */}
     <path
@@ -140,8 +133,8 @@ const FormEDrawing = () => (
     <DimLabel x={568} y={208} text="15°" rotate={90} />
 
     {/* d1 */}
-    <DimArrow x1={536} y1={326} x2={536} y2={236} both={false} />
-    <DimLabel x={516} y={295} text="d1" />
+    <DimArrow x1={490} y1={326} x2={490} y2={236} both={false} />
+    <DimLabel x={470} y={295} text="d1" />
   </>
 );
 
@@ -162,13 +155,8 @@ const FormFDrawing = () => (
       strokeLinejoin="round"
     />
 
-    {/* e2 (upper vertical wall) */}
-    <ExtLine x1={195} y1={52} x2={82} y2={52} />
-    <ExtLine x1={195} y1={148} x2={82} y2={148} />
-    <DimArrow x1={94} y1={54} x2={94} y2={146} />
-    <DimLabel x={72} y={100} text="e2" />
-
     {/* g (recess height) */}
+    <ExtLine x1={195} y1={148} x2={82} y2={148} />
     <ExtLine x1={212} y1={256} x2={82} y2={256} />
     <DimArrow x1={94} y1={150} x2={94} y2={254} />
     <DimLabel x={72} y={202} text="g" />
@@ -180,22 +168,10 @@ const FormFDrawing = () => (
     <line x1={182} y1={172} x2={195} y2={172} stroke={COLORS.dim} strokeWidth={1.3} />
     <DimLabel x={140} y={172} text="t2" anchor="end" />
 
-    {/* z (top shoulder allowance) */}
-    <ExtLine x1={212} y1={52} x2={212} y2={115} />
-    <DimArrow x1={162} y1={84} x2={193} y2={84} both={false} />
-    <DimArrow x1={244} y1={84} x2={214} y2={84} both={false} />
-    <line x1={195} y1={84} x2={212} y2={84} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={256} y={84} text="z" anchor="start" />
-
     {/* f (undercut width) */}
     <ExtLine x1={372} y1={236} x2={372} y2={115} />
     <DimArrow x1={197} y1={134} x2={370} y2={134} />
     <DimLabel x={283} y={114} text="f" size={20} />
-
-    {/* e1 */}
-    <ExtLine x1={455} y1={214} x2={455} y2={115} />
-    <DimArrow x1={374} y1={134} x2={453} y2={134} />
-    <DimLabel x={414} y={114} text="e1" />
 
     {/* t1 */}
     <ExtLine x1={266} y1={236} x2={372} y2={236} />
@@ -221,20 +197,23 @@ const FormFDrawing = () => (
     />
     <DimLabel x={148} y={302} text="8°" size={16} />
 
-    {/* 15° exit extension & z right & d1 */}
-    <line x1={372} y1={236} x2={565} y2={184} stroke={COLORS.dim} strokeWidth={1.5} />
+    {/* 15° exit angle & d1 */}
+    <line x1="372" y1="236" x2="565" y2="184" stroke={COLORS.dim} strokeWidth={1.5} />
     <ExtLine x1={455} y1={236} x2={570} y2={236} />
-    <ExtLine x1={415} y1={224} x2={528} y2={224} />
 
-    {/* z right */}
-    <DimArrow x1={514} y1={194} x2={514} y2={222} both={false} />
-    <DimArrow x1={514} y1={266} x2={514} y2={238} both={false} />
-    <line x1={514} y1={224} x2={514} y2={236} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={514} y={282} text="z" />
+    <path
+      d="M 538 192 A 175 175 0 0 1 543 234"
+      fill="none"
+      stroke={COLORS.dim}
+      strokeWidth={1.6}
+      markerStart="url(#din509-arrow-start)"
+      markerEnd="url(#din509-arrow-end)"
+    />
+    <DimLabel x={568} y={214} text="15°" rotate={90} />
 
     {/* d1 */}
-    <DimArrow x1={556} y1={326} x2={556} y2={239} both={false} />
-    <DimLabel x={536} y={295} text="d1" />
+    <DimArrow x1={490} y1={326} x2={490} y2={239} both={false} />
+    <DimLabel x={470} y={295} text="d1" />
   </>
 );
 
@@ -268,13 +247,6 @@ const FormGDrawing = () => (
     <line x1={182} y1={118} x2={208} y2={118} stroke={COLORS.dim} strokeWidth={1.3} />
     <DimLabel x={140} y={118} text="t2" anchor="end" />
 
-    {/* z (top shoulder allowance) */}
-    <ExtLine x1={224} y1={52} x2={224} y2={106} />
-    <DimArrow x1={174} y1={72} x2={206} y2={72} both={false} />
-    <DimArrow x1={256} y1={72} x2={226} y2={72} both={false} />
-    <line x1={208} y1={72} x2={224} y2={72} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={268} y={72} text="z" anchor="start" />
-
     {/* f (undercut width) */}
     <ExtLine x1={304} y1={234} x2={304} y2={125} />
     <DimArrow x1={210} y1={140} x2={302} y2={140} />
@@ -293,9 +265,9 @@ const FormGDrawing = () => (
     <DimLabel x={350} y={302} text="t1" />
 
     {/* 55° angle */}
-    <line x1={304} y1={234} x2={545} y2={158} stroke={COLORS.dim} strokeWidth={1.5} />
+    <line x1="304" y1="234" x2="545" y2="169" stroke={COLORS.dim} strokeWidth={1.5} />
     <path
-      d="M 244 96 A 145 145 0 0 1 384 206"
+      d="M 244 96 A 145 145 0 0 1 384 212"
       fill="none"
       stroke={COLORS.dim}
       strokeWidth={1.6}
@@ -304,30 +276,22 @@ const FormGDrawing = () => (
     />
     <DimLabel x={346} y={122} text="55°" />
 
-    {/* 17,5° exit angle & z right & d1 */}
+    {/* 15° exit angle & d1 */}
     <ExtLine x1={445} y1={234} x2={570} y2={234} />
-    <ExtLine x1={392} y1={220} x2={514} y2={220} />
 
-    {/* z right */}
-    <DimArrow x1={500} y1={190} x2={500} y2={218} both={false} />
-    <DimArrow x1={500} y1={264} x2={500} y2={236} both={false} />
-    <line x1={500} y1={220} x2={500} y2={234} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={500} y={280} text="z" />
-
-    {/* 17,5° arc */}
     <path
-      d="M 526 167 A 185 185 0 0 1 533 232"
+      d="M 526 175 A 185 185 0 0 1 533 232"
       fill="none"
       stroke={COLORS.dim}
       strokeWidth={1.6}
       markerStart="url(#din509-arrow-start)"
       markerEnd="url(#din509-arrow-end)"
     />
-    <DimLabel x={562} y={202} text="17,5°" rotate={90} />
+    <DimLabel x={562} y={206} text="15°" rotate={90} />
 
     {/* d1 */}
-    <DimArrow x1={550} y1={326} x2={550} y2={237} both={false} />
-    <DimLabel x={530} y={295} text="d1" />
+    <DimArrow x1={490} y1={326} x2={490} y2={237} both={false} />
+    <DimLabel x={470} y={295} text="d1" />
   </>
 );
 
@@ -361,13 +325,6 @@ const FormHDrawing = () => (
     <line x1={178} y1={118} x2={204} y2={118} stroke={COLORS.dim} strokeWidth={1.3} />
     <DimLabel x={136} y={118} text="t2" anchor="end" />
 
-    {/* z (top shoulder allowance) */}
-    <ExtLine x1={220} y1={52} x2={220} y2={106} />
-    <DimArrow x1={170} y1={72} x2={202} y2={72} both={false} />
-    <DimArrow x1={252} y1={72} x2={222} y2={72} both={false} />
-    <line x1={204} y1={72} x2={220} y2={72} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={264} y={72} text="z" anchor="start" />
-
     {/* f (undercut width) */}
     <ExtLine x1={298} y1={236} x2={298} y2={125} />
     <DimArrow x1={206} y1={140} x2={296} y2={140} />
@@ -386,7 +343,7 @@ const FormHDrawing = () => (
     <DimLabel x={350} y={302} text="t1" />
 
     {/* 60° angle */}
-    <line x1={298} y1={236} x2={545} y2={170} stroke={COLORS.dim} strokeWidth={1.5} />
+    <line x1="298" y1="236" x2="545" y2="170" stroke={COLORS.dim} strokeWidth={1.5} />
     <path
       d="M 240 96 A 145 145 0 0 1 384 210"
       fill="none"
@@ -397,17 +354,9 @@ const FormHDrawing = () => (
     />
     <DimLabel x={346} y={122} text="60°" />
 
-    {/* 15,0° exit angle & z right & d1 */}
+    {/* 15° exit angle & d1 */}
     <ExtLine x1={445} y1={236} x2={570} y2={236} />
-    <ExtLine x1={392} y1={222} x2={514} y2={222} />
 
-    {/* z right */}
-    <DimArrow x1={500} y1={192} x2={500} y2={220} both={false} />
-    <DimArrow x1={500} y1={266} x2={500} y2={238} both={false} />
-    <line x1={500} y1={222} x2={500} y2={236} stroke={COLORS.dim} strokeWidth={1.3} />
-    <DimLabel x={500} y={282} text="z" />
-
-    {/* 15,0° arc */}
     <path
       d="M 526 177 A 185 185 0 0 1 533 234"
       fill="none"
@@ -416,11 +365,11 @@ const FormHDrawing = () => (
       markerStart="url(#din509-arrow-start)"
       markerEnd="url(#din509-arrow-end)"
     />
-    <DimLabel x={562} y={208} text="15,0°" rotate={90} />
+    <DimLabel x={562} y={208} text="15°" rotate={90} />
 
     {/* d1 */}
-    <DimArrow x1={550} y1={326} x2={550} y2={239} both={false} />
-    <DimLabel x={530} y={295} text="d1" />
+    <DimArrow x1={490} y1={326} x2={490} y2={239} both={false} />
+    <DimLabel x={470} y={295} text="d1" />
   </>
 );
 

@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aktualisieren",
     "changelog": "Änderungsverlauf",
-    "version": "v1.4.2",
+    "version": "v1.4.3",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Einstellungen",
     "feedback": "Fehler / Vorschlag melden",
@@ -37,6 +37,9 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v143": [
+      "DIN 509 Zeichnungen: nicht in den Normtabellen enthaltene Maße (z, e1, e2) entfernt"
+    ],
     "v142": [
       "Icon der Kachel Gewinde aktualisiert: vertikale Gewindebohrer-Kontur mit Anschnitt"
     ],

@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Obnoviť",
     "changelog": "Zoznam zmien",
-    "version": "v1.4.2",
+    "version": "v1.4.3",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Nastavenia",
     "feedback": "Nahlásiť chybu / Návrh",
@@ -37,6 +37,9 @@
       "update": "Aktualizácia",
       "fix": "Oprava"
     },
+    "v143": [
+      "Výkresy DIN 509: odstránené zbytočné kóty mimo tabuliek normy (z, e1, e2)"
+    ],
     "v142": [
       "Aktualizovaná ikona dlaždice Závity: zvislý obrys závitníka s nábehom"
     ],
