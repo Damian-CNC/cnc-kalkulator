@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Odśwież",
     "changelog": "Historia zmian",
-    "version": "v1.4.3",
+    "version": "v1.4.4",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Ustawienia",
     "feedback": "Zgłoś błąd / Sugestia",
@@ -37,6 +37,9 @@
       "update": "Aktualizacja",
       "fix": "Poprawka"
     },
+    "v144": [
+      "Przywrócono klasyczną ikonę zakładki Gwinty i przypisano ikonę pionowego gwintownika do zakładki Głębokość gwintownika"
+    ],
     "v143": [
       "Podcięcia DIN 509: usunięto zbędne wymiary z rysunków (z, e1, e2), pozostawiając wyłącznie wymiary występujące w tabelach normy"
     ],

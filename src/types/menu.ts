@@ -10,11 +10,11 @@ import {
   Calculator,
   Thermometer,
   Database,
-  ArrowDownToLine,
 } from 'lucide-react';
 import {
   MillChamferIcon,
   ThreadIcon,
+  TapDepthIcon,
   CaliperIcon,
   LatheChamferIcon,
   DrillIcon,
@@ -57,7 +57,6 @@ export const LUCIDE_ICONS: unknown[] = [
   Calculator,
   Thermometer,
   Database,
-  ArrowDownToLine,
 ];
 
 export const ALL_TILES: TileDefinition[] = [
@@ -69,7 +68,7 @@ export const ALL_TILES: TileDefinition[] = [
   { id: 'iso2768', labelKey: 'tiles.iso2768', icon: CaliperIcon, route: '/tolerancje-iso-2768' },
   { id: 'isoIt', labelKey: 'tiles.isoIt', icon: CaliperIcon, route: '/tolerancje-it', isNew: true },
   { id: 'helixAngle', labelKey: 'tiles.helixAngle', icon: HelixAngleIcon, route: '/kat-linii-srubowej' },
-  { id: 'tapDepth', labelKey: 'tiles.tapDepth', icon: ArrowDownToLine, route: '/glebokosc-gwintownika', isNew: true },
+  { id: 'tapDepth', labelKey: 'tiles.tapDepth', icon: TapDepthIcon, route: '/glebokosc-gwintownika', isNew: true },
   { id: 'taper', labelKey: 'tiles.taper', icon: LatheChamferIcon, route: '/kalkulator-stozkow' },
   { id: 'millChamfer', labelKey: 'chamfer:tile', icon: MillChamferIcon, route: '/faza-frezem' },
   { id: 'cone', labelKey: 'tiles.cone', icon: DrillIcon, route: '/stozek' },

@@ -10,6 +10,7 @@ type Release = {
 };
 
 const RELEASES: Release[] = [
+  { version: 'v1.4.4', key: 'v144', date: '2026-12', tag: 'fix' },
   { version: 'v1.4.3', key: 'v143', date: '2026-12', tag: 'fix' },
   { version: 'v1.4.2', key: 'v142', date: '2026-12', tag: 'update' },
   { version: 'v1.4.1', key: 'v141', date: '2026-12', tag: 'update' },
@@ -19,7 +20,6 @@ const RELEASES: Release[] = [
   { version: 'v1.3.0', key: 'v130', date: '2026-12', tag: 'new' },
   { version: 'v1.2.1', key: 'v121', date: '2026-11', tag: 'fix' },
   { version: 'v1.2.0', key: 'v120', date: '2026-11', tag: 'new' },
-  { version: 'v1.1.0', key: 'v110', date: '2026-11', tag: 'new' },
 ];
 
 

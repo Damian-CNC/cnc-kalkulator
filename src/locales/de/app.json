@@ -16,7 +16,7 @@
   "footer": {
     "refresh": "Aktualisieren",
     "changelog": "Änderungsverlauf",
-    "version": "v1.4.3",
+    "version": "v1.4.4",
     "copyright": "© 2026 Damian Drewniak",
     "settings": "Einstellungen",
     "feedback": "Fehler / Vorschlag melden",
@@ -37,6 +37,9 @@
       "update": "Update",
       "fix": "Fix"
     },
+    "v144": [
+      "Ursprüngliches Gewinde-Icon wiederhergestellt und das vertikale Gewindebohrer-Icon der Kachel Gewindetiefe zugewiesen"
+    ],
     "v143": [
       "DIN 509 Zeichnungen: nicht in den Normtabellen enthaltene Maße (z, e1, e2) entfernt"
     ],
